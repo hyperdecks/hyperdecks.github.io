@@ -272,7 +272,7 @@
    "title": "Cherrybot Barkeeper",
    "items": [
     {"k": "shape", "x": 7.14, "y": 13.839, "w": 20.99, "h": 37.022, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Busy Bachelors around the robot sometimes!", "sz": 2.659}], "pl": 0.0, "in": 0.0, "ls": 1.0}, {"al": "l", "r": [{"t": "", "sz": 2.659}], "pl": 0.0, "in": 0.0, "ls": 1.0}, {"al": "l", "r": [{"t": "Don’t forget to authorize!", "sz": 2.659}], "pl": 0.0, "in": 0.0, "ls": 1.0}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
-    {"k": "pic", "src": "img/596d61263c.png", "alt": "Video still: cherrybot in the lab, dressed with a pink hat and a flower garland, serving drinks at a table with bottles.", "x": 33.862, "y": 11.3, "w": 57.693, "h": 42.1, "an": [{"s": 1, "d": 0, "dur": 111800, "k": "cmd", "c": "play"}], "shadow": true, "video": "media/276d80b94a.web.mp4"}
+    {"k": "pic", "src": "img/596d61263c.png", "alt": "Screenshot from the video: cherrybot in the lab, dressed with a pink hat and a flower garland, serving drinks at a table with bottles.", "x": 33.862, "y": 11.3, "w": 57.693, "h": 42.1, "shadow": true}
    ]
   },
   {
