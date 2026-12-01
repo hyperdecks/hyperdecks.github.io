@@ -1,0 +1,437 @@
+{
+ "title": "Hypermedia APIs, the Web of Things, and Agents",
+ "lang": "en",
+ "footer": "Advanced Software and Systems Engineering | Institute of Computer Science | University of St.Gallen",
+ "slides": [
+  {
+   "layout": "title",
+   "title": "Exercise 10: Hypermedia APIs and the Web of Things",
+   "presenters": [
+    "Alessandro Giugno",
+    "Luka Bekavac",
+    "Simon Mayer"
+   ],
+   "meta": [
+    "University of St.Gallen",
+    "Master in Computer Science",
+    "",
+    "Advanced Software and Systems Engineering (7,856)"
+   ],
+   "kicker": "Exercise Session 10"
+  },
+  {
+   "layout": "canvas",
+   "title": "A Web for Machines",
+   "items": [
+    {"k": "shape", "x": 5.905, "y": 11.809, "w": 88.187, "h": 40.595, "g": "rect", "tx": {"p": [{"al": "c", "r": [{"t": "", "sz": 2.083}], "pl": 0.0, "in": 0.0, "ls": 1.0}, {"al": "c", "r": [{"t": "Sir Tim Berners-Lee:", "sz": 2.083, "ff": "Arial"}, {"t": " ", "sz": 1.875, "ff": "Arial"}, {"t": "https://videos.cern.ch/record/2671957", "sz": 1.875, "href": "https://videos.cern.ch/record/2671957", "c": "#115C2E", "u": 1, "ff": "Arial"}], "pl": 0.0, "in": 0.0, "ls": 1.0, "s": 1}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "shape", "x": 63.352, "y": 52.776, "w": 36.22, "h": 2.019, "g": "rect", "tx": {"p": [{"al": "r", "r": [{"t": "Tim Berners-Lee, Jim ", "sz": 1.042, "c": "#808080"}, {"t": "Hendler", "sz": 1.042, "c": "#808080"}, {"t": ", Ora ", "sz": 1.042, "c": "#808080"}, {"t": "Lassila", "sz": 1.042, "c": "#808080"}, {"t": ". Scientific American, 2001.", "sz": 1.042, "c": "#808080"}], "sb": 0.0, "sa": 0.0}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "pic", "src": "img/58b11b9250.png", "alt": "Header of the article The Semantic Web by Tim Berners-Lee, James Hendler and Ora Lassila, Scientific American 2001: a new form of Web content that is meaningful to computers will unleash a revolution of new possibilities.", "x": 5.906, "y": 22.514, "w": 66.447, "h": 16.25, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "crop": [0.0, 0.0, 0.0, 0.24508], "shadow": true},
+    {"k": "pic", "src": "img/ac24a4d5f1.jpeg", "alt": "Illustration from the Semantic Web article: small yellow figures and a house connected by red lines on a dark blue grid.", "x": 62.093, "y": 30.06, "w": 32.0, "h": 19.201, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "shadow": true}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Versioning, Hypermedia, and Evolvability",
+   "items": [
+    {"k": "pic", "src": "img/6d480dfc2c.png", "alt": "InfoQ article header: Roy Fielding on Versioning, Hypermedia, and REST, December 2014.", "x": 7.205, "y": 11.3, "w": 57.834, "h": 16.206, "shadow": true},
+    {"k": "pic", "src": "img/119ebc7442.png", "alt": "InfoQ interview excerpt with highlights: asked what happens when you version an API, Roy Fielding answers that the version is either eventually changed and old components restarted, or never changed and becomes dead weight; hypermedia as the engine of application state is a REST constraint.", "x": 13.43, "y": 20.565, "w": 36.645, "h": 29.138, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "crop": [0.0, 0.0, 0.0, 0.18322], "shadow": true},
+    {"k": "shape", "x": 14.626, "y": 25.112, "w": 33.637, "h": 7.227, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "roundRect", "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 14.513, "y": 41.508, "w": 33.637, "h": 7.227, "s": 3, "an": [{"s": 3, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "roundRect", "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 26.078, "y": 51.794, "w": 68.335, "h": 1.606, "g": "rect", "tx": {"p": [{"al": "r", "r": [{"t": "https://www.infoq.com/articles/roy-fielding-on-versioning/", "sz": 0.945, "c": "#115C2E", "href": "https://www.infoq.com/articles/roy-fielding-on-versioning/", "u": 1}]}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Versioning, Hypermedia, and Evolvability",
+   "items": [
+    {"k": "pic", "src": "img/6d480dfc2c.png", "alt": "InfoQ article header: Roy Fielding on Versioning, Hypermedia, and REST, December 2014.", "x": 7.205, "y": 11.3, "w": 57.834, "h": 16.206, "shadow": true},
+    {"k": "pic", "src": "img/119ebc7442.png", "alt": "InfoQ interview excerpt with highlights: asked what happens when you version an API, Roy Fielding answers that the version is either eventually changed and old components restarted, or never changed and becomes dead weight; hypermedia as the engine of application state is a REST constraint.", "x": 13.43, "y": 20.565, "w": 36.645, "h": 29.138, "crop": [0.0, 0.0, 0.0, 0.18322], "shadow": true},
+    {"k": "shape", "x": 14.626, "y": 25.112, "w": 33.637, "h": 7.227, "g": "roundRect", "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 14.513, "y": 41.508, "w": 33.637, "h": 7.227, "g": "roundRect", "fill": "#ffff00", "fa": 0.2},
+    {"k": "pic", "src": "img/08620d1744.png", "alt": "InfoQ interview excerpt with highlights: anticipating change is one of the central themes of REST; REST is about evolvability, how to evolve a system gracefully without breaking already deployed components.", "x": 35.132, "y": 12.15, "w": 37.387, "h": 32.329, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "shadow": true},
+    {"k": "shape", "x": 36.436, "y": 18.284, "w": 26.875, "h": 1.58, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "roundRect", "adj": {"adj": 28510}, "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 36.301, "y": 32.326, "w": 33.637, "h": 1.58, "s": 3, "an": [{"s": 3, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "roundRect", "adj": {"adj": 28510}, "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 36.301, "y": 33.723, "w": 13.722, "h": 1.58, "s": 3, "an": [{"s": 3, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "roundRect", "adj": {"adj": 28510}, "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 47.909, "y": 30.796, "w": 22.127, "h": 1.58, "s": 3, "an": [{"s": 3, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "roundRect", "adj": {"adj": 28510}, "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 26.078, "y": 51.794, "w": 68.335, "h": 1.606, "g": "rect", "tx": {"p": [{"al": "r", "r": [{"t": "https://www.infoq.com/articles/roy-fielding-on-versioning/", "sz": 0.945, "c": "#115C2E", "href": "https://www.infoq.com/articles/roy-fielding-on-versioning/", "u": 1}]}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Versioning, Hypermedia, and Evolvability",
+   "items": [
+    {"k": "pic", "src": "img/6d480dfc2c.png", "alt": "InfoQ article header: Roy Fielding on Versioning, Hypermedia, and REST, December 2014.", "x": 7.205, "y": 11.3, "w": 57.834, "h": 16.206, "shadow": true},
+    {"k": "pic", "src": "img/119ebc7442.png", "alt": "InfoQ interview excerpt with highlights: asked what happens when you version an API, Roy Fielding answers that the version is either eventually changed and old components restarted, or never changed and becomes dead weight; hypermedia as the engine of application state is a REST constraint.", "x": 13.43, "y": 20.565, "w": 36.645, "h": 29.138, "crop": [0.0, 0.0, 0.0, 0.18322], "shadow": true},
+    {"k": "shape", "x": 14.626, "y": 25.112, "w": 33.637, "h": 7.227, "g": "roundRect", "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 14.513, "y": 41.508, "w": 33.637, "h": 7.227, "g": "roundRect", "fill": "#ffff00", "fa": 0.2},
+    {"k": "pic", "src": "img/08620d1744.png", "alt": "InfoQ interview excerpt with highlights: anticipating change is one of the central themes of REST; REST is about evolvability, how to evolve a system gracefully without breaking already deployed components.", "x": 35.132, "y": 12.15, "w": 37.387, "h": 32.329, "shadow": true},
+    {"k": "shape", "x": 36.436, "y": 18.284, "w": 26.875, "h": 1.58, "g": "roundRect", "adj": {"adj": 28510}, "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 36.301, "y": 32.326, "w": 33.637, "h": 1.58, "g": "roundRect", "adj": {"adj": 28510}, "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 36.301, "y": 33.723, "w": 13.722, "h": 1.58, "g": "roundRect", "adj": {"adj": 28510}, "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 47.909, "y": 30.796, "w": 22.127, "h": 1.58, "g": "roundRect", "adj": {"adj": 28510}, "fill": "#ffff00", "fa": 0.2},
+    {"k": "pic", "src": "img/ea872f65ce.png", "alt": "InfoQ interview excerpt with highlights: asked whether REST frees you from versioning issues, Fielding says no; something unexpected can always require a different API, and the point is that there is no need to anticipate such changes with a version ID.", "x": 54.558, "y": 25.69, "w": 38.262, "h": 21.66, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "shadow": true},
+    {"k": "shape", "x": 55.964, "y": 31.883, "w": 34.671, "h": 4.727, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "roundRect", "adj": {"adj": 8479}, "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 55.999, "y": 36.468, "w": 8.718, "h": 1.58, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "roundRect", "adj": {"adj": 28510}, "fill": "#ffff00", "fa": 0.2},
+    {"k": "shape", "x": 26.078, "y": 51.794, "w": 68.335, "h": 1.606, "g": "rect", "tx": {"p": [{"al": "r", "r": [{"t": "https://www.infoq.com/articles/roy-fielding-on-versioning/", "sz": 0.945, "c": "#115C2E", "href": "https://www.infoq.com/articles/roy-fielding-on-versioning/", "u": 1}]}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "The W3C Web of Things",
+   "items": [
+    {"k": "pic", "src": "img/c56da0e8e2.png", "alt": "Drawing of a street lamp.", "x": 85.94, "y": 12.477, "w": 5.18, "h": 29.078, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}]},
+    {"k": "pic", "src": "img/b588780124.jpeg", "alt": "Drawing of a sheet of paper with a speech line, the Thing Description of the lamp.", "x": 79.657, "y": 35.389, "w": 5.575, "h": 6.066, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}]},
+    {"k": "shape", "x": 61.766, "y": 26.735, "w": 17.891, "h": 7.833, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "wedgeEllipseCallout", "adj": {"adj1": 50822, "adj2": 55545}, "fill": "#e9f2ee", "ln": "#115c2e", "lw": 0.104, "tx": {"p": [{"al": "c", "r": [{"t": "It has an on/off  ", "sz": 1.666, "c": "#000000"}, {"t": "observable property", "sz": 1.666, "b": 1, "c": "#000000"}, {"t": ".", "sz": 1.666, "c": "#000000"}]}], "a": "m", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 58.344, "y": 35.422, "w": 16.582, "h": 6.64, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "wedgeEllipseCallout", "adj": {"adj1": 72606, "adj2": -17345}, "fill": "#e9f2ee", "ln": "#115c2e", "lw": 0.104, "tx": {"p": [{"al": "c", "r": [{"t": "It has a toggle ", "sz": 1.666, "c": "#000000"}, {"t": "action", "sz": 1.666, "b": 1, "c": "#000000"}, {"t": ".", "sz": 1.666, "c": "#000000"}]}], "a": "m", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 60.651, "y": 43.258, "w": 19.693, "h": 9.039, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "wedgeEllipseCallout", "adj": {"adj1": 41859, "adj2": -66483}, "fill": "#e9f2ee", "ln": "#115c2e", "lw": 0.104, "tx": {"p": [{"al": "c", "r": [{"t": "It emits an ", "sz": 1.666, "c": "#000000"}, {"t": "event ", "sz": 1.666, "b": 1, "c": "#000000"}, {"t": "to notify you when it burns out.", "sz": 1.666, "c": "#000000"}]}], "a": "m", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 32.793, "y": 16.752, "w": 7.63, "h": 3.976, "fy": true, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "snip1Rect", "adj": {"adj": 27778}, "fill": "#c0504d", "ln": "#c0504d", "lw": 0.104},
+    {"k": "shape", "x": 33.748, "y": 17.226, "w": 5.876, "h": 3.114, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "TD A", "sz": 1.945, "c": "#ffffff"}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 43.731, "y": 25.554, "w": 10.256, "h": 4.963, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "fill": "#808080", "ln": "#808080", "lw": 0.104, "tx": {"p": [{"al": "c", "r": [{"t": "Thing A", "sz": 1.666, "b": 1, "c": "#000000"}]}], "a": "m", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 19.722, "y": 25.554, "w": 10.256, "h": 4.963, "s": 3, "an": [{"s": 3, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "fill": "#808080", "ln": "#808080", "lw": 0.104, "tx": {"p": [{"al": "c", "r": [{"t": "Consumer", "sz": 1.666, "b": 1, "c": "#000000"}]}], "a": "m", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 38.658, "y": 22.339, "w": 7.168, "h": 1.988, "rot": 234.12, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rightArrow", "fill": "#bfbfbf", "ln": "#bfbfbf", "lw": 0.104},
+    {"k": "shape", "x": 28.012, "y": 22.144, "w": 7.168, "h": 1.988, "rot": 127.4, "s": 3, "an": [{"s": 3, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rightArrow", "fill": "#bfbfbf", "ln": "#bfbfbf", "lw": 0.104},
+    {"k": "shape", "x": 29.978, "y": 28.035, "w": 13.753, "h": 0.0, "s": 4, "an": [{"s": 4, "d": 0, "dur": 750, "k": "in", "fx": "wipe(left)"}], "g": "straightConnector1", "ln": "#249662", "lw": 0.312, "dash": "sysDot", "tail": "triangle"},
+    {"k": "shape", "x": 33.253, "y": 24.366, "w": 7.141, "h": 2.776, "s": 4, "an": [{"s": 4, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Interact", "sz": 1.666}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 40.818, "y": 33.727, "w": 5.481, "h": 2.856, "fy": true, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "snip1Rect", "adj": {"adj": 27778}, "fill": "#c0504d", "ln": "#c0504d", "lw": 0.104},
+    {"k": "shape", "x": 41.503, "y": 34.068, "w": 4.324, "h": 2.272, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "TD A", "sz": 1.25, "c": "#ffffff"}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 46.244, "y": 33.01, "w": 12.939, "h": 4.291, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Thing Description", "sz": 1.458}, {"br": 1}, {"t": "of Thing A", "sz": 1.458}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 48.249, "y": 17.204, "w": 32.547, "h": 3.114, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "tx": {"p": [{"al": "c", "r": [{"t": "API Documentation for Machines", "sz": 1.945, "b": 1}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "The W3C Web of Things",
+   "items": [
+    {"k": "shape", "x": 32.793, "y": 16.752, "w": 7.63, "h": 3.976, "fy": true, "g": "snip1Rect", "adj": {"adj": 27778}, "fill": "#c0504d", "ln": "#c0504d", "lw": 0.104},
+    {"k": "shape", "x": 33.748, "y": 17.226, "w": 5.876, "h": 3.114, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "TD A", "sz": 1.945, "c": "#ffffff"}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 43.731, "y": 25.554, "w": 10.256, "h": 4.963, "g": "rect", "fill": "#808080", "ln": "#808080", "lw": 0.104, "tx": {"p": [{"al": "c", "r": [{"t": "Thing A", "sz": 1.666, "b": 1, "c": "#000000"}]}], "a": "m", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 19.722, "y": 25.554, "w": 10.256, "h": 4.963, "g": "rect", "fill": "#808080", "ln": "#808080", "lw": 0.104, "tx": {"p": [{"al": "c", "r": [{"t": "Consumer", "sz": 1.666, "b": 1, "c": "#000000"}]}], "a": "m", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 38.658, "y": 22.339, "w": 7.168, "h": 1.988, "rot": 234.12, "g": "rightArrow", "fill": "#bfbfbf", "ln": "#bfbfbf", "lw": 0.104},
+    {"k": "shape", "x": 28.012, "y": 22.144, "w": 7.168, "h": 1.988, "rot": 127.4, "g": "rightArrow", "fill": "#bfbfbf", "ln": "#bfbfbf", "lw": 0.104},
+    {"k": "shape", "x": 29.978, "y": 28.035, "w": 13.753, "h": 0.0, "g": "straightConnector1", "ln": "#249662", "lw": 0.312, "dash": "sysDot", "tail": "triangle"},
+    {"k": "shape", "x": 33.253, "y": 24.366, "w": 7.141, "h": 2.776, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Interact", "sz": 1.666}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 70.838, "y": 16.458, "w": 8.836, "h": 4.548, "fy": true, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "snip1Rect", "adj": {"adj": 27778}, "fill": "#ffffff", "ln": "#000000", "lw": 0.104},
+    {"k": "shape", "x": 71.441, "y": 16.988, "w": 8.836, "h": 4.548, "fy": true, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "snip1Rect", "adj": {"adj": 27778}, "fill": "#ffffff", "ln": "#000000", "lw": 0.104},
+    {"k": "shape", "x": 71.592, "y": 17.117, "w": 8.535, "h": 4.291, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "tx": {"p": [{"al": "c", "r": [{"t": "Other", "sz": 1.458}]}, {"al": "c", "r": [{"t": "Resources", "sz": 1.458}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 40.424, "y": 18.733, "w": 30.415, "h": 0.008, "fy": true, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "straightConnector1", "ln": "#c00000", "lw": 0.104, "tail": "triangle"},
+    {"k": "shape", "x": 59.084, "y": 13.594, "w": 7.63, "h": 3.976, "fy": true, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "snip1Rect", "adj": {"adj": 27778}, "fill": "#c0504d", "ln": "#c0504d", "lw": 0.104},
+    {"k": "shape", "x": 60.038, "y": 14.068, "w": 5.984, "h": 3.114, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "TD B", "sz": 1.945, "c": "#ffffff"}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 70.022, "y": 22.396, "w": 10.256, "h": 4.963, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "fill": "#808080", "ln": "#808080", "lw": 0.104, "tx": {"p": [{"al": "c", "r": [{"t": "Thing B", "sz": 1.666, "b": 1, "c": "#000000"}]}], "a": "m", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 64.949, "y": 19.181, "w": 7.168, "h": 1.988, "rot": 234.12, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rightArrow", "fill": "#bfbfbf", "ln": "#bfbfbf", "lw": 0.104},
+    {"k": "shape", "x": 59.084, "y": 19.879, "w": 7.63, "h": 3.976, "fy": true, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "snip1Rect", "adj": {"adj": 27778}, "fill": "#c0504d", "ln": "#c0504d", "lw": 0.104},
+    {"k": "shape", "x": 60.038, "y": 20.352, "w": 5.876, "h": 3.114, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "TD A", "sz": 1.945, "c": "#ffffff"}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 70.022, "y": 28.68, "w": 10.256, "h": 4.963, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "fill": "#808080", "ln": "#808080", "lw": 0.104, "tx": {"p": [{"al": "c", "r": [{"t": "Thing A", "sz": 1.666, "b": 1, "c": "#000000"}]}], "a": "m", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 64.949, "y": 25.465, "w": 7.168, "h": 1.988, "rot": 234.12, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rightArrow", "fill": "#bfbfbf", "ln": "#bfbfbf", "lw": 0.104},
+    {"k": "shape", "x": 40.424, "y": 15.582, "w": 18.66, "h": 3.158, "fy": true, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "straightConnector1", "ln": "#c00000", "lw": 0.104, "tail": "triangle"},
+    {"k": "shape", "x": 40.424, "y": 18.74, "w": 18.66, "h": 3.127, "s": 1, "an": [{"s": 1, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "straightConnector1", "ln": "#c00000", "lw": 0.104, "tail": "triangle"},
+    {"k": "shape", "x": 29.978, "y": 24.877, "w": 40.043, "h": 3.158, "fy": true, "s": 1, "an": [{"s": 1, "d": 500, "dur": 500, "k": "in", "fx": "wipe(left)"}], "g": "straightConnector1", "ln": "#249662", "lw": 0.312, "dash": "sysDot", "tail": "triangle"},
+    {"k": "shape", "x": 29.978, "y": 28.035, "w": 40.043, "h": 3.127, "s": 1, "an": [{"s": 1, "d": 500, "dur": 500, "k": "in", "fx": "wipe(left)"}], "g": "straightConnector1", "ln": "#249662", "lw": 0.312, "dash": "sysDot", "tail": "triangle"},
+    {"k": "shape", "x": 6.18, "y": 16.075, "w": 19.331, "h": 5.805, "s": 3, "an": [{"s": 3, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Ideally", "sz": 2.083, "b": 1, "ff": "Arial"}, {"t": ":", "sz": 2.083, "ff": "Arial"}]}, {"al": "l", "r": [{"t": "arrive-and-operate", "sz": 2.083, "i": 1, "ff": "Arial"}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 17.707, "y": 38.017, "w": 64.587, "h": 2.55, "s": 2, "an": [{"s": 2, "d": 0, "dur": 500, "k": "in", "fx": "fade"}], "g": "rect", "tx": {"p": [{"al": "r", "r": [{"t": "Matthias ", "sz": 1.458, "ff": "Arial"}, {"t": "Kovatsch", "sz": 1.458, "ff": "Arial"}, {"t": " et al. (eds.), Web of Things (", "sz": 1.458, "ff": "Arial"}, {"t": "WoT", "sz": 1.458, "ff": "Arial"}, {"t": ") Architecture, W3C Recommendation, 2020.", "sz": 1.458, "ff": "Arial"}], "ls": 1.1, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 40.818, "y": 33.727, "w": 5.481, "h": 2.856, "fy": true, "g": "snip1Rect", "adj": {"adj": 27778}, "fill": "#c0504d", "ln": "#c0504d", "lw": 0.104},
+    {"k": "shape", "x": 41.503, "y": 34.068, "w": 4.324, "h": 2.272, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "TD A", "sz": 1.25, "c": "#ffffff"}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}},
+    {"k": "shape", "x": 46.244, "y": 33.01, "w": 12.939, "h": 4.291, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Thing Description", "sz": 1.458}, {"br": 1}, {"t": "of Thing A", "sz": 1.458}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375], "nw": 1}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "The Thing Description of a Robot",
+   "items": [
+    {"k": "shape", "x": 3.936, "y": 10.825, "w": 62.0, "h": 41.579, "g": "rect", "fill": "#f3f5f4", "tx": {"p": [{"al": "l", "r": [{"t": "<workspaces/102/artifacts/pretendaBot> a td:Thing, ufactory:xArm7Robot,", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "    ufactory:SimulatedxArm7Robot, hmas:Artifact;", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "  td:title \"pretendBot\";", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "  td:hasSecurityConfiguration [ a wotsec:APIKeySecurityScheme;", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "      wotsec:in \"HEADER\";  wotsec:name \"Authentication\" ];", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "  td:hasBase <https://api.interactions.ics.unisg.ch/pretendabot/>;", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "  td:hasActionAffordance [ a td:ActionAffordance, ufactory:SetTarget;", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "      td:name \"setTarget\";", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "      td:hasForm [", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "          htv:methodName \"PUT\";", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "          hctl:hasTarget <https://api.interactions.ics.unisg.ch/pretendabot/tcp/target>;", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "          hctl:forContentType \"application/json\";", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "          hctl:hasOperationType td:invokeAction ];", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "      td:hasInputSchema [ a js:ObjectSchema, ufactory:TcpMovementSchema;", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "          js:properties [ a js:IntegerSchema, ufactory:Speed;", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "              js:propertyName \"speed\";  js:minimum 10;  js:maximum 400 ],", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "            [ a js:ObjectSchema, ufactory:TcpTargetSchema;", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "              js:propertyName \"target\";", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "              js:properties [ a js:NumberSchema, ufactory:XCoordinate;", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "                  js:propertyName \"x\";  js:minimum -720;  js:maximum 720 ], ... ];", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "          js:required \"target\", \"speed\" ]", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "    ], ... .", "sz": 1.25, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [1.23, 1.23, 1.23, 1.23]}},
+    {"k": "shape", "x": 68.397, "y": 10.825, "w": 27.667, "h": 21.323, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "What can we learn from it?", "sz": 3.333, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "shape", "x": 68.397, "y": 42.645, "w": 27.667, "h": 9.759, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Thing Description of a simulated robot in our lab, abridged.", "sz": 1.25, "c": "#595959"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "Notation: Turtle, one way to write RDF.", "sz": 1.25, "c": "#595959"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "b", "i": [0.0, 0.0, 0.0, 0.0]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "What the Thing Description Tells Us",
+   "items": [
+    {"k": "pic", "src": "img/td-highlighted.png", "x": 3.936, "y": 10.825, "w": 62.0, "h": 41.579, "alt": "Turtle excerpt of the pretendabot Thing Description with highlighted parts: the types td:Thing, ufactory:xArm7Robot and ufactory:SimulatedxArm7Robot; the API key security scheme in the header Authentication; the action typed ufactory:SetTarget named setTarget; its form with method PUT, target https://api.interactions.ics.unisg.ch/pretendabot/tcp/target and content type application/json; and the limits speed 10 to 400 and x from -720 to 720, with target and speed required."},
+    {"k": "shape", "x": 68.397, "y": 10.825, "w": 27.667, "h": 5.249, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#bfe3cf", "tx": {"p": [{"al": "l", "r": [{"t": "What it is", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.104}, {"al": "l", "r": [{"t": "A thing, and an xArm7 robot arm", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.902, 0.902, 0.902, 0.902]}},
+    {"k": "shape", "x": 68.397, "y": 16.73, "w": 27.667, "h": 5.249, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#fad7bc", "tx": {"p": [{"al": "l", "r": [{"t": "How to authenticate", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.104}, {"al": "l", "r": [{"t": "An API key in a header", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.902, 0.902, 0.902, 0.902]}},
+    {"k": "shape", "x": 68.397, "y": 22.635, "w": 27.667, "h": 5.249, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#fce7a8", "tx": {"p": [{"al": "l", "r": [{"t": "What it can do", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.104}, {"al": "l", "r": [{"t": "Found by its meaning, not by its name", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.902, 0.902, 0.902, 0.902]}},
+    {"k": "shape", "x": 68.397, "y": 28.54, "w": 27.667, "h": 5.249, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#cfe0f5", "tx": {"p": [{"al": "l", "r": [{"t": "The exact request", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.104}, {"al": "l", "r": [{"t": "Method, URL and content type", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.902, 0.902, 0.902, 0.902]}},
+    {"k": "shape", "x": 68.397, "y": 34.444, "w": 27.667, "h": 5.249, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e3d4ef", "tx": {"p": [{"al": "l", "r": [{"t": "Payload and limits", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.104}, {"al": "l", "r": [{"t": "Speed 10 to 400, x within 720", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.902, 0.902, 0.902, 0.902]}},
+    {"k": "shape", "x": 68.397, "y": 40.841, "w": 27.667, "h": 11.563, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "There is more", "sz": 1.458, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.104}, {"al": "l", "r": [{"t": "4 properties and 5 actions in the full description:", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.208}, {"al": "l", "r": [{"t": ".../workspaces/102/artifacts/pretendaBot", "sz": 1.146, "c": "#115C2E", "href": "http://yggdrasil.interactions.ics.unisg.ch/workspaces/102/artifacts/pretendaBot", "u": 1}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.902, 0.902, 0.902, 0.902]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "",
+   "items": [
+    {"k": "pic", "src": "img/7c43472fb0.jpeg", "alt": "Cartoon: a man labels everything around his house with signs, THE HOUSE, THE DOOR, THE TREE, SHIRT, PANTS, THE DOG and THE CAT, captioned Now... that should clear up a few things around here.", "x": 28.146, "y": 0.807, "w": 40.802, "h": 50.277},
+    {"k": "shape", "x": 72.933, "y": 15.368, "w": 23.614, "h": 18.932, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Now... ", "sz": 3.75}, {"t": "that", "sz": 3.75, "b": 1}, {"t": " should clear up a few things around here", "sz": 3.75}], "sb": 2.25}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 1.236, "y": 51.757, "w": 83.504, "h": 2.272, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Ian Horrocks, Semantic Web: the Story So Far. International Conference on Tools with Artificial Intelligence (ICTAI). Patras, Greece, October 2007", "sz": 1.25, "c": "#a6a6a6"}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "",
+   "items": [
+    {"k": "shape", "x": 70.393, "y": 7.082, "w": 45.837, "h": 40.058, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "┌────────────────┬", "sz": 1.945}]}, {"al": "l", "r": [{"t": "│    500 g in    │  Value  │", "sz": 1.945}]}, {"al": "l", "r": [{"t": "├────────────────┼", "sz": 1.945}]}, {"al": "l", "r": [{"t": "│ Kilogram (kg)  │ 0.5     │", "sz": 1.945}]}, {"al": "l", "r": [{"t": "├────────────────┼", "sz": 1.945}]}, {"al": "l", "r": [{"t": "│ Milligram (mg) │ 500 000 │", "sz": 1.945}]}, {"al": "l", "r": [{"t": "├────────────────┼", "sz": 1.945}]}, {"al": "l", "r": [{"t": "│ Tonne (t)      │ 0.0005  │", "sz": 1.945}]}, {"al": "l", "r": [{"t": "├────────────────┼", "sz": 1.945}]}, {"al": "l", "r": [{"t": "│ Pound (", "sz": 1.945}, {"t": "lbm", "sz": 1.945}, {"t": ")    │ 1.1023  │", "sz": 1.945}]}, {"al": "l", "r": [{"t": "├────────────────┼", "sz": 1.945}]}, {"al": "l", "r": [{"t": "│ Ounce (oz)     │ 17.637  │", "sz": 1.945}]}, {"al": "l", "r": [{"t": "├────────────────┼", "sz": 1.945}]}, {"al": "l", "r": [{"t": "│ Carat (", "sz": 1.945}, {"t": "ct", "sz": 1.945}, {"t": ")     │ 2 500   │", "sz": 1.945}]}, {"al": "l", "r": [{"t": "├────────────────┼", "sz": 1.945}]}, {"al": "l", "r": [{"t": "│ Grain          │ 7 716.2 │", "sz": 1.945}]}, {"al": "l", "r": [{"t": "└────────────────┴", "sz": 1.945}]}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "pic", "src": "img/362b13fc35.png", "alt": "QUDT logo.", "x": 4.164, "y": 9.102, "w": 22.219, "h": 8.147},
+    {"k": "shape", "x": 5.94, "y": 20.463, "w": 58.117, "h": 26.677, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "sparql", "sz": 1.945}]}, {"al": "l", "r": [{"t": "PREFIX qudt: <http://qudt.org/schema/qudt/>", "sz": 1.945}]}, {"al": "l", "r": [{"t": "PREFIX unit: <http://qudt.org/vocab/unit/>", "sz": 1.945}]}, {"al": "l", "r": [{"t": "PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>", "sz": 1.945}]}, {"al": "l", "r": [{"t": "", "sz": 1.945}]}, {"al": "l", "r": [{"t": "SELECT ?symbol ((500 * ?from / ?to) AS ?value)", "sz": 1.945}]}, {"al": "l", "r": [{"t": "WHERE {", "sz": 1.945}]}, {"al": "l", "r": [{"t": "  unit:GM qudt:conversionMultiplier ?from .", "sz": 1.945}]}, {"al": "l", "r": [{"t": "  ?other  qudt:hasQuantityKind quantitykind:Mass ;", "sz": 1.945}]}, {"al": "l", "r": [{"t": "          qudt:conversionMultiplier ?to ;", "sz": 1.945}]}, {"al": "l", "r": [{"t": "          qudt:symbol ?symbol .", "sz": 1.945}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Exercise 10 in PITAS",
+   "items": [
+    {"k": "shape", "x": 5.905, "y": 19.682, "w": 14.352, "h": 7.381, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "c", "r": [{"t": "Auction House", "sz": 1.562, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "c", "r": [{"t": "of another group", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 30.754, "y": 13.532, "w": 34.034, "h": 19.682, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "YOUR PITAS APPLICATION", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [0.902, 0.902, 0.902, 0.902]}},
+    {"k": "shape", "x": 32.394, "y": 19.682, "w": 12.712, "h": 7.381, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#ffffff", "tx": {"p": [{"al": "c", "r": [{"t": "Auction House", "sz": 1.562, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 49.616, "y": 19.682, "w": 13.532, "h": 7.381, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#115c2e", "tx": {"p": [{"al": "c", "r": [{"t": "Robot worker", "sz": 1.562, "b": 1, "c": "#ffffff"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "c", "r": [{"t": "new", "sz": 1.25, "c": "#ffffff"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 20.257, "y": 23.373, "w": 12.138, "h": 0.0, "g": "line", "ln": "#595959", "lw": 0.182, "tail": "triangle"},
+    {"k": "shape", "x": 20.257, "y": 18.78, "w": 10.497, "h": 3.936, "g": "rect", "tx": {"p": [{"al": "c", "r": [{"t": "1  You won", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "c", "r": [{"t": "the auction", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "shape", "x": 45.106, "y": 23.373, "w": 4.511, "h": 0.0, "g": "line", "ln": "#595959", "lw": 0.182, "tail": "triangle"},
+    {"k": "shape", "x": 43.876, "y": 27.637, "w": 20.503, "h": 2.46, "g": "rect", "tx": {"p": [{"al": "c", "r": [{"t": "2  Start the celebration", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "shape", "x": 71.759, "y": 13.532, "w": 22.333, "h": 5.741, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "c", "r": [{"t": "Search engine", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "c", "r": [{"t": "3  SPARQL: find a robot", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 63.148, "y": 16.402, "w": 8.611, "h": 6.971, "fy": true, "g": "line", "ln": "#595959", "lw": 0.182, "tail": "triangle"},
+    {"k": "shape", "x": 71.759, "y": 20.503, "w": 22.333, "h": 5.741, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "c", "r": [{"t": "Thing Description", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "c", "r": [{"t": "4  Read how to use the robot", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 63.148, "y": 23.373, "w": 8.611, "h": 0.0, "g": "line", "ln": "#595959", "lw": 0.182, "tail": "triangle"},
+    {"k": "shape", "x": 71.759, "y": 27.473, "w": 22.333, "h": 5.741, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#fce7a8", "tx": {"p": [{"al": "c", "r": [{"t": "Cherrybot or pretendabot", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "c", "r": [{"t": "5  HTTP requests from the TD", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 63.148, "y": 23.373, "w": 8.611, "h": 6.971, "g": "line", "ln": "#595959", "lw": 0.182, "tail": "triangle"},
+    {"k": "shape", "x": 5.905, "y": 36.085, "w": 28.084, "h": 16.32, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "l", "r": [{"t": "YOU BUILD", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "A worker that finds a robot at run time and performs your own celebration of about five seconds after every auction you win.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.23, 1.23, 1.23, 1.23]}},
+    {"k": "shape", "x": 35.957, "y": 36.085, "w": 28.084, "h": 16.32, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "l", "r": [{"t": "THE TASK FORCE DECIDES", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "How six groups share one physical robot.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.23, 1.23, 1.23, 1.23]}},
+    {"k": "shape", "x": 66.008, "y": 36.085, "w": 28.084, "h": 16.32, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "l", "r": [{"t": "YOU TEST AND MEASURE", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "A test of the full system, in your group and across all groups. What does discovery and binding at run time cost?", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.23, 1.23, 1.23, 1.23]}},
+    {"k": "pic", "src": "img/fdb23773d3.jpeg", "alt": "Photo of a UFACTORY xArm 7 robot arm.", "x": 39.041, "y": 2.125, "w": 10.957, "h": 10.957},
+    {"k": "shape", "x": 47.078, "y": 10.524, "w": 11.669, "h": 5.828, "rot": 270.0, "fy": true, "g": "curvedConnector2", "ln": "#115c2e", "lw": 0.469, "tail": "triangle"}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Celebration",
+   "items": [
+    {"k": "shape", "x": 8.015, "y": 11.3, "w": 83.968, "h": 38.653, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "M", "sz": 2.776}, {"t": "ax 5 sec.", "sz": 2.776}], "ls": 1.0, "bu": "•", "pl": 2.4, "in": -2.4}, {"al": "l", "r": [{"t": "Task force decision about what to do when a robot is occupied.. ", "sz": 2.776}], "ls": 1.0, "bu": "•", "pl": 2.4, "in": -2.4}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "pic", "src": "img/c399effa09.gif", "alt": "Animated GIF: a Bayern Munich football player celebrates a goal against Dortmund with his signature gesture.", "x": 8.015, "y": 22.744, "w": 28.409, "h": 28.409},
+    {"k": "pic", "src": "img/3f2b53167a.gif", "alt": "Animated GIF: two robot arms in a lab move towards each other as if to kiss.", "x": 42.876, "y": 22.744, "w": 39.616, "h": 29.712}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "RDF, Ontologies, TD and SPARQL",
+   "items": [
+    {"k": "shape", "x": 5.905, "y": 11.809, "w": 20.571, "h": 26.981, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "THE DATA MODEL", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "RDF", "sz": 2.083, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.937}, {"al": "l", "r": [{"t": "Every fact is a statement of subject, predicate and object. Things and relations are named by URIs.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.23, 1.23, 1.23, 1.23]}},
+    {"k": "shape", "x": 7.135, "y": 30.508, "w": 18.11, "h": 7.053, "g": "rect", "fill": "#ffffff", "tx": {"p": [{"al": "l", "r": [{"t": "<pretendaBot>", "sz": 1.042, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "    a  td:Thing .", "sz": 1.042, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.738, 0.738, 0.738, 0.738]}},
+    {"k": "shape", "x": 28.444, "y": 11.809, "w": 20.571, "h": 26.981, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "THE VOCABULARY", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "Ontology", "sz": 2.083, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.937}, {"al": "l", "r": [{"t": "An agreed set of terms with a defined meaning, published at a URI.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.23, 1.23, 1.23, 1.23]}},
+    {"k": "shape", "x": 29.674, "y": 30.508, "w": 18.11, "h": 7.053, "g": "rect", "fill": "#ffffff", "tx": {"p": [{"al": "l", "r": [{"t": "td:Thing", "sz": 1.042, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "ufactory:xArm7Robot", "sz": 1.042, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "ufactory:SetTarget", "sz": 1.042, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.738, 0.738, 0.738, 0.738]}},
+    {"k": "shape", "x": 50.983, "y": 11.809, "w": 20.571, "h": 26.981, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "THE DOCUMENT", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "Thing Description", "sz": 2.083, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.937}, {"al": "l", "r": [{"t": "RDF about one device: what it is, what it can do, and which HTTP request does it.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.23, 1.23, 1.23, 1.23]}},
+    {"k": "shape", "x": 52.213, "y": 30.508, "w": 18.11, "h": 7.053, "g": "rect", "fill": "#ffffff", "tx": {"p": [{"al": "l", "r": [{"t": "setTarget", "sz": 1.042, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "  PUT .../tcp/target", "sz": 1.042, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.738, 0.738, 0.738, 0.738]}},
+    {"k": "shape", "x": 73.521, "y": 11.809, "w": 20.571, "h": 26.981, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "THE QUERY", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "SPARQL", "sz": 2.083, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.937}, {"al": "l", "r": [{"t": "Finds things by pattern across all the descriptions that were collected.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.23, 1.23, 1.23, 1.23]}},
+    {"k": "shape", "x": 74.752, "y": 30.508, "w": 18.11, "h": 7.053, "g": "rect", "fill": "#ffffff", "tx": {"p": [{"al": "l", "r": [{"t": "SELECT ?x WHERE {", "sz": 1.042, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": " ?x a", "sz": 1.042, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "l", "r": [{"t": "   ufactory:xArm7Robot }", "sz": 1.042, "c": "#262626", "f": "mono"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.738, 0.738, 0.738, 0.738]}},
+    {"k": "shape", "x": 5.905, "y": 40.923, "w": 88.187, "h": 11.481, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#115c2e", "tx": {"p": [{"al": "l", "r": [{"t": "How they work together", "sz": 1.666, "b": 1, "c": "#ffffff"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.521}, {"al": "l", "r": [{"t": "Ontologies define the terms. RDF states facts with these terms. A Thing Description is such a set of facts about one device. SPARQL finds the right Thing Description among all of them.", "sz": 1.562, "c": "#ffffff"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [1.558, 1.558, 1.558, 1.558]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Use RDF or End Up Rebuilding It",
+   "items": [
+    {"k": "shape", "x": 5.905, "y": 11.809, "w": 38.955, "h": 31.984, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "Teams that choose not to use RDF ", "sz": 2.083, "c": "#262626"}, {"t": "inevitably find themselves rebuilding its core features", "sz": 2.083, "b": 1, "c": "#262626"}, {"t": ": global identifiers for entities, protocols for data federation, ways to express relationships and metadata consistently.", "sz": 2.083, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 1.458}, {"al": "l", "r": [{"t": "What starts as “we’ll keep it simple” becomes “we need a canonical ID system” becomes ", "sz": 1.666, "c": "#262626"}, {"t": "“we’re building our own semantic layer.”", "sz": 1.666, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [1.886, 1.886, 1.886, 1.886]}},
+    {"k": "shape", "x": 5.905, "y": 45.024, "w": 38.955, "h": 3.28, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Bryon Jacob, 2025, part 1 of the series: ", "sz": 1.25, "c": "#595959"}, {"t": "bryon.io", "sz": 1.25, "c": "#115C2E", "href": "https://bryon.io/why-rdf-is-the-natural-knowledge-layer-for-ai-systems-a5fd0b43d4c5", "u": 1}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "shape", "x": 47.32, "y": 11.809, "w": 22.566, "h": 2.378, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Part 1", "sz": 1.146, "b": 1, "c": "#115C2E", "href": "https://bryon.io/why-rdf-is-the-natural-knowledge-layer-for-ai-systems-a5fd0b43d4c5", "u": 1}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "pic", "src": "img/94573a2cf9.png", "alt": "Title of part 1: Why RDF Is the Natural Knowledge Layer for AI Systems", "x": 47.32, "y": 14.188, "w": 22.566, "h": 5.964},
+    {"k": "shape", "x": 71.526, "y": 11.809, "w": 22.566, "h": 2.378, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Part 2", "sz": 1.146, "b": 1, "c": "#115C2E", "href": "https://bryon.io/rdf-triples-smallest-atom-of-meaning-largest-scope-of-use-339b1e5f3661", "u": 1}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "pic", "src": "img/c73607096c.png", "alt": "Title of part 2: RDF Triples", "x": 71.526, "y": 14.188, "w": 22.566, "h": 5.964},
+    {"k": "shape", "x": 47.32, "y": 21.71, "w": 22.566, "h": 2.378, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Part 3", "sz": 1.146, "b": 1, "c": "#115C2E", "href": "https://bryon.io/from-facts-to-knowledge-the-layer-cake-of-rdfs-and-owl-e84819d8075d", "u": 1}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "pic", "src": "img/b686c0b836.png", "alt": "Title of part 3: From Facts to Knowledge", "x": 47.32, "y": 24.088, "w": 22.566, "h": 5.964},
+    {"k": "shape", "x": 71.526, "y": 21.71, "w": 22.566, "h": 2.378, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Part 4", "sz": 1.146, "b": 1, "c": "#115C2E", "href": "https://bryon.io/sparql-querying-by-graph-thinking-in-graph-6defb09b5a51", "u": 1}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "pic", "src": "img/59545ff9b7.png", "alt": "Title of part 4: SPARQL", "x": 71.526, "y": 24.088, "w": 22.566, "h": 5.964},
+    {"k": "shape", "x": 47.32, "y": 31.61, "w": 22.566, "h": 2.378, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Part 5", "sz": 1.146, "b": 1, "c": "#115C2E", "href": "https://bryon.io/property-graphs-vs-rdf-whats-the-real-difference-37a81a9f98a3", "u": 1}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "pic", "src": "img/46402299eb.png", "alt": "Title of part 5: Property Graphs vs RDF", "x": 47.32, "y": 33.988, "w": 22.566, "h": 5.964},
+    {"k": "shape", "x": 71.526, "y": 31.61, "w": 22.566, "h": 2.378, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Part 6", "sz": 1.146, "b": 1, "c": "#115C2E", "href": "https://bryon.io/the-rdf-epiphany-when-you-realize-youve-been-building-it-all-along-a609adbdff9b", "u": 1}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "pic", "src": "img/b7808027e7.png", "alt": "Title of part 6: The RDF Epiphany", "x": 71.526, "y": 33.988, "w": 22.566, "h": 5.964},
+    {"k": "shape", "x": 47.32, "y": 42.003, "w": 46.772, "h": 6.561, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "The series", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "l", "r": [{"t": "LLMs Need Knowledge Graphs. Use RDF or End Up Rebuilding It.", "sz": 1.458, "b": 1, "c": "#115C2E", "href": "https://bryon.io/why-rdf-is-the-natural-knowledge-layer-for-ai-systems-a5fd0b43d4c5", "u": 1}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "What can we do with it?",
+   "items": [
+    {"k": "pic", "src": "img/9018e8a5d0.png", "alt": "Screenshot of a post by Andrej Karpathy: he asked Claude to populate a Civilization-style game map with real data from the US, using 31 public data sources such as Census, BEA, BLS and NOAA, with a video of the resulting map.", "x": 6.269, "y": 11.3, "w": 49.554, "h": 41.477},
+    {"k": "pic", "src": "img/c3608a4b08.png", "alt": "Screenshot of a LinkedIn post by Phil Natter about an interactive 3D model of a Swiss municipality combining public data with AI, with a rendering of the town.", "x": 60.962, "y": 11.3, "w": 31.91, "h": 42.1, "s": 1, "an": [{"s": 1, "d": 0, "dur": 1, "k": "in", "fx": "appear"}]}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "",
+   "items": [
+    {"k": "pic", "src": "img/a2695d4d7b.png", "alt": "Screenshot of a LinkedIn post comparing train times from Bern to Lausanne (97 km, 1 h 9 min), Zurich (117 km, 56 min) and Basel (101 km, 56 min).", "x": 54.212, "y": 2.48, "w": 37.964, "h": 50.391, "crop": [0.0, 0.10383, 0.0, 0.0]},
+    {"k": "pic", "src": "img/a2f84fac43.png", "alt": "SBB charts: elevation profile and turn rate of the train lines from Bern to Lausanne, Zurich and Basel.", "x": 9.124, "y": 7.041, "w": 36.664, "h": 45.83, "s": 1, "an": [{"s": 1, "d": 0, "dur": 1, "k": "in", "fx": "appear"}]}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Available Robots",
+   "items": [
+    {"k": "pic", "src": "img/6ceb3668a4.png", "alt": "Illustration: a student programs a white robot arm labelled xArm 7 at a desk while another student works on a laptop, with a thought bubble full of robot arms.", "x": 33.636, "y": 9.439, "w": 63.742, "h": 42.494},
+    {"k": "shape", "x": 4.321, "y": 13.854, "w": 28.217, "h": 29.996, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "If possible use Pretendabots 1-6.", "sz": 1.945}]}, {"al": "l", "r": [{"t": "", "sz": 1.945}]}, {"al": "l", "r": [{"t": "Check the Cam before using", "sz": 1.945}]}, {"al": "l", "r": [{"t": "Cherrybot 1 & 2. ", "sz": 1.945}]}, {"al": "l", "r": [{"t": "", "sz": 1.945}]}, {"al": "l", "r": [{"t": "Bachelor Students might be", "sz": 1.945}]}, {"al": "l", "r": [{"t": "working on it", "sz": 1.945}]}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0], "nw": 1}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Cherrybot Barkeeper",
+   "items": [
+    {"k": "shape", "x": 7.14, "y": 13.839, "w": 20.99, "h": 37.022, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Busy Bachelors around the robot sometimes!", "sz": 2.659}], "pl": 0.0, "in": 0.0, "ls": 1.0}, {"al": "l", "r": [{"t": "", "sz": 2.659}], "pl": 0.0, "in": 0.0, "ls": 1.0}, {"al": "l", "r": [{"t": "Don’t forget to authorize!", "sz": 2.659}], "pl": 0.0, "in": 0.0, "ls": 1.0}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "pic", "src": "img/596d61263c.png", "alt": "Video still: cherrybot in the lab, dressed with a pink hat and a flower garland, serving drinks at a table with bottles.", "x": 33.862, "y": 11.3, "w": 57.693, "h": 42.1, "an": [{"s": 1, "d": 0, "dur": 111800, "k": "cmd", "c": "play"}], "shadow": true, "video": "media/276d80b94a.web.mp4"}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Exercise 10: What You Measure",
+   "items": [
+    {"k": "shape", "x": 5.905, "y": 11.809, "w": 28.084, "h": 27.473, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "1", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "Cost of discovery", "sz": 1.875, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.625}, {"al": "l", "r": [{"t": "Requests and time from nothing to the first request your worker can send to a robot: SPARQL query, reading the TD, composing the request.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.521}, {"al": "l", "r": [{"t": "Compare with: ", "sz": 1.25, "b": 1, "c": "#249662"}, {"t": "the resource directory (Exercise 8) and discovery from a WebID (Exercise 9)", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.394, 1.394, 1.394, 1.394]}},
+    {"k": "shape", "x": 35.957, "y": 11.809, "w": 28.084, "h": 27.473, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "2", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "Cost of binding at run time", "sz": 1.875, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.625}, {"al": "l", "r": [{"t": "The time for the same robot operation in three variants:", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.26}], "a": "t", "i": [1.394, 1.394, 1.394, 1.394]}},
+    {"k": "shape", "x": 37.351, "y": 26.161, "w": 25.295, "h": 3.28, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#ffffff", "tx": {"p": [{"al": "c", "r": [{"t": "Hard-coded HTTP request", "sz": 1.354, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.492, 0.492, 0.492, 0.492]}},
+    {"k": "shape", "x": 37.351, "y": 30.016, "w": 25.295, "h": 3.28, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#ffffff", "tx": {"p": [{"al": "c", "r": [{"t": "From a TD read every time", "sz": 1.354, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.492, 0.492, 0.492, 0.492]}},
+    {"k": "shape", "x": 37.351, "y": 33.87, "w": 25.295, "h": 3.28, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#ffffff", "tx": {"p": [{"al": "c", "r": [{"t": "From a TD read once and reused", "sz": 1.354, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.492, 0.492, 0.492, 0.492]}},
+    {"k": "shape", "x": 66.008, "y": 11.809, "w": 28.084, "h": 27.473, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "3", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "End to end", "sz": 1.875, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.625}, {"al": "l", "r": [{"t": "The time from the notification that you won until the robot starts to move, and until the celebration has ended and the robot is released.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.521}], "a": "t", "i": [1.394, 1.394, 1.394, 1.394]}},
+    {"k": "shape", "x": 5.905, "y": 41.251, "w": 43.11, "h": 11.153, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "l", "r": [{"t": "HOW", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.26}, {"al": "l", "r": [{"t": "On the pretendabots, not on cherrybot. Keep the setup as code so that anyone can repeat it. Results go into your PDF hand-in.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [1.394, 1.394, 1.394, 1.394]}},
+    {"k": "shape", "x": 50.983, "y": 41.251, "w": 43.11, "h": 11.153, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "l", "r": [{"t": "AND IN EXERCISE 11", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.26}, {"al": "l", "r": [{"t": "How much longer does an auction take via MCP than via HTTP? Scripted client first, then with an agent.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [1.394, 1.394, 1.394, 1.394]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Bonus: Hardwire Everything",
+   "items": [
+    {"k": "shape", "x": 5.905, "y": 11.317, "w": 88.187, "h": 5.249, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Hardwired means one compiled interface on both sides, binary messages and fixed addresses, for example gRPC. ", "sz": 1.666, "c": "#262626"}, {"t": "What would you gain, and what would you lose, if you hardwired everything?", "sz": 1.666, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "shape", "x": 5.905, "y": 18.042, "w": 42.235, "h": 16.197, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "YOU BUILD, PART 1", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "Inside your application", "sz": 1.875, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.625}, {"al": "l", "r": [{"t": "Auction House to robot worker to robot: no search engine, no TD, no HTTP between your own services. Requests to the robot are hard-coded.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.394, 1.394, 1.394, 1.394]}},
+    {"k": "shape", "x": 5.905, "y": 36.208, "w": 42.235, "h": 16.197, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "YOU BUILD, PART 2", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "Between two groups", "sz": 1.875, "b": 1, "c": "#115c2e"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.625}, {"al": "l", "r": [{"t": "One auction from announcement to bid and award, directly between two Auction Houses, in place of the HTTP API, the events and the pods.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.394, 1.394, 1.394, 1.394]}},
+    {"k": "shape", "x": 50.108, "y": 18.042, "w": 43.984, "h": 34.362, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#fce7a8", "tx": {"p": [{"al": "l", "r": [{"t": "THEN YOU COMPARE", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.417}, {"al": "l", "r": [{"t": "Performance", "sz": 1.666, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.104}, {"al": "l", "r": [{"t": "How much faster is the hardwired variant, and where does the difference come from?", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.729}, {"al": "l", "r": [{"t": "Other qualities", "sz": 1.666, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.104}, {"al": "l", "r": [{"t": "What must you do, and who must do it, when a robot moves, another manufacturer's robot replaces it, a third group joins, a message field changes, or one group redeploys?", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.729}, {"al": "l", "r": [{"t": "Conclusion", "sz": 1.666, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.104}, {"al": "l", "r": [{"t": "Where in PITAS, if anywhere, would you hardwire in a real system?", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [1.64, 1.64, 1.64, 1.64]}}
+   ]
+  },
+  {
+   "layout": "section",
+   "title": "Exercise 11: Agents and the Model Context Protocol",
+   "kicker": "Exercise Session 10"
+  },
+  {
+   "layout": "canvas",
+   "title": "Exercise 11 in PITAS",
+   "items": [
+    {"k": "shape", "x": 5.905, "y": 12.794, "w": 15.172, "h": 24.193, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#115c2e", "tx": {"p": [{"al": "c", "r": [{"t": "Agent", "sz": 1.875, "b": 1, "c": "#ffffff"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "c", "r": [{"t": "LLM client that", "sz": 1.25, "c": "#ffffff"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "c", "r": [{"t": "discovers tools and", "sz": 1.25, "c": "#ffffff"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "c", "r": [{"t": "chooses them itself", "sz": 1.25, "c": "#ffffff"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "c", "r": [{"t": "", "sz": 1.25}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}, {"al": "c", "r": [{"t": "starts from a WebID", "sz": 1.25, "c": "#ffffff"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 29.934, "y": 12.794, "w": 34.854, "h": 5.905, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "c", "r": [{"t": "Auction House of another group", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "c", "r": [{"t": "MCP server", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 28.54, "y": 19.682, "w": 37.643, "h": 17.304, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#e6f1eb", "tx": {"p": [{"al": "l", "r": [{"t": "YOUR PITAS APPLICATION", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [0.902, 0.902, 0.902, 0.902]}},
+    {"k": "shape", "x": 29.934, "y": 23.045, "w": 34.854, "h": 5.905, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#ffffff", "tx": {"p": [{"al": "c", "r": [{"t": "Your Auction House", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "c", "r": [{"t": "MCP server: find auctions, bid, get status", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 29.934, "y": 30.016, "w": 34.854, "h": 5.905, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#ffffff", "tx": {"p": [{"al": "c", "r": [{"t": "Your workers", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "c", "r": [{"t": "MCP servers of your own design", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 21.077, "y": 15.746, "w": 8.857, "h": 0.0, "g": "line", "ln": "#595959", "lw": 0.182, "tail": "triangle"},
+    {"k": "shape", "x": 21.077, "y": 25.997, "w": 7.463, "h": 0.0, "g": "line", "ln": "#595959", "lw": 0.182, "tail": "triangle"},
+    {"k": "shape", "x": 21.077, "y": 32.968, "w": 7.463, "h": 0.0, "g": "line", "ln": "#595959", "lw": 0.182, "tail": "triangle"},
+    {"k": "shape", "x": 21.077, "y": 13.04, "w": 7.463, "h": 2.296, "g": "rect", "tx": {"p": [{"al": "c", "r": [{"t": "MCP", "sz": 1.25, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "shape", "x": 70.939, "y": 12.794, "w": 23.153, "h": 16.156, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#fce7a8", "tx": {"p": [{"al": "l", "r": [{"t": "PITAS Agent Profile", "sz": 1.562, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "One MCP interface for every Auction House, agreed by the task force.", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [1.066, 1.066, 1.066, 1.066]}},
+    {"k": "shape", "x": 64.788, "y": 15.746, "w": 6.151, "h": 0.0, "g": "line", "ln": "#595959", "lw": 0.182},
+    {"k": "shape", "x": 66.182, "y": 25.997, "w": 4.757, "h": 0.0, "g": "line", "ln": "#595959", "lw": 0.182},
+    {"k": "shape", "x": 70.939, "y": 30.016, "w": 23.153, "h": 5.905, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "c", "r": [{"t": "Robot", "sz": 1.458, "b": 1, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.156}, {"al": "c", "r": [{"t": "your celebration", "sz": 1.25, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "m", "i": [0.656, 0.656, 0.656, 0.656]}},
+    {"k": "shape", "x": 66.182, "y": 32.968, "w": 4.757, "h": 0.0, "g": "line", "ln": "#595959", "lw": 0.182, "tail": "triangle"},
+    {"k": "shape", "x": 5.905, "y": 39.037, "w": 28.084, "h": 13.368, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "l", "r": [{"t": "YOU BUILD", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "An MCP server for your Auction House and MCP servers for your workers. Their URLs are found from the WebIDs.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.23, 1.23, 1.23, 1.23]}},
+    {"k": "shape", "x": 35.957, "y": 39.037, "w": 28.084, "h": 13.368, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "l", "r": [{"t": "THE TASK FORCE DECIDES", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "The Agent Profile. It covers the Auction House only; the worker servers are yours alone.", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.23, 1.23, 1.23, 1.23]}},
+    {"k": "shape", "x": 66.008, "y": 39.037, "w": 28.084, "h": 13.368, "g": "roundRect", "adj": {"adj": 6000}, "fill": "#f3f5f4", "tx": {"p": [{"al": "l", "r": [{"t": "YOU TEST AND MEASURE", "sz": 1.146, "b": 1, "c": "#249662"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.312}, {"al": "l", "r": [{"t": "Tests within your group. How much longer does an auction take via MCP than via HTTP?", "sz": 1.458, "c": "#262626"}], "pl": 0.0, "in": 0.0, "sb": 0.0, "sa": 0.0}], "a": "t", "i": [1.23, 1.23, 1.23, 1.23]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Coding with Agents",
+   "items": [
+    {"k": "shape", "x": 5.905, "y": 11.809, "w": 88.187, "h": 40.595, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "User: Implement the Stripe API for me", "sz": 2.916}], "pl": 0.0, "in": 0.0, "ls": 1.0}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "shape", "x": 5.905, "y": 18.147, "w": 82.299, "h": 20.784, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "“Although LLMs have Stripe knowledge in their pre-training, they almost instantly become outdated and they will occasionally produce incorrect information.", "sz": 2.916}]}, {"al": "l", "r": [{"t": "", "sz": 1.945}]}, {"al": "l", "r": [{"t": "", "sz": 1.945}]}, {"al": "l", "r": [{"t": "The raw text content behind ", "sz": 1.945}, {"t": "docs.stripe.com", "sz": 1.945, "href": "http://docs.stripe.com/", "c": "#115C2E", "u": 1}, {"t": " is over 130 MB", "sz": 1.945}]}, {"al": "l", "r": [{"t": "Operating Systems textbook", "sz": 1.945, "href": "https://pages.cs.wisc.edu/~remzi/OSTEP/", "c": "#115C2E", "u": 1}, {"t": " is a 7 MB PDF and is updated hundreds of times each week.”", "sz": 1.945}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 7.297, "y": 43.95, "w": 39.757, "h": 7.499, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "How does this look in practice? ", "sz": 2.916}]}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0], "nw": 1}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Coding with Agents",
+   "items": [
+    {"k": "pic", "src": "img/be46620d35.png", "alt": "Screenshot of API documentation: Engines. The Engines endpoints are deprecated. Please use their replacement, Models, instead.", "x": 8.68, "y": 15.284, "w": 82.638, "h": 23.346, "shadow": true},
+    {"k": "shape", "x": 9.935, "y": 11.3, "w": 76.065, "h": 4.15, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "LLMs tend to implement deprecated API and Model versions ", "sz": 1.823}]}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0], "nw": 1}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Coding with Agents",
+   "items": [
+    {"k": "shape", "x": 5.905, "y": 11.809, "w": 88.187, "h": 40.595, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "User: Implement the Stripe API for me", "sz": 2.916}], "pl": 0.0, "in": 0.0, "ls": 1.0}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "shape", "x": 5.905, "y": 18.147, "w": 82.299, "h": 20.784, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "“Although LLMs have Stripe knowledge in their pre-training, they almost instantly become outdated and they will occasionally produce incorrect information.”", "sz": 1.945}]}, {"al": "l", "r": [{"t": "", "sz": 1.945}]}, {"al": "l", "r": [{"t": "", "sz": 1.945}]}, {"al": "l", "r": [{"t": "The raw text content behind ", "sz": 2.916}, {"t": "docs.stripe.com", "sz": 2.916, "href": "http://docs.stripe.com/", "c": "#115C2E", "u": 1}, {"t": " is over 130 MB", "sz": 2.916}]}, {"al": "l", "r": [{"t": "Operating Systems textbook", "sz": 2.916, "href": "https://pages.cs.wisc.edu/~remzi/OSTEP/", "c": "#115C2E", "u": 1}, {"t": " is a 7 MB PDF and is updated hundreds of times each week.”", "sz": 2.916}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375]}},
+    {"k": "shape", "x": 19.593, "y": 45.268, "w": 39.757, "h": 7.499, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "How does this look in practice? ", "sz": 2.916}]}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0], "nw": 1}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Coding with Agents",
+   "items": [
+    {"k": "shape", "x": 5.661, "y": 13.76, "w": 81.624, "h": 37.574, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Context Engineering", "sz": 2.699}], "pl": 0.0, "in": 0.0, "ls": 1.0}, {"al": "l", "r": [{"t": "", "sz": 2.699}], "pl": 0.0, "in": 0.0, "ls": 1.0}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "pic", "src": "img/85b42d0e5c.jpeg", "alt": "Chart: SOTA model coding performance drops with context length. NoLiMa benchmark scores of GPT-4o, GPT-4o mini, Llama 3.3 70B, Llama 3.1 405B, Gemini 1.5 Pro, Gemini 1.5 Flash and Claude 3.5 Sonnet fall as the context grows from 1,000 to 32,000 tokens, next to a table of their context windows.", "x": 5.661, "y": 11.3, "w": 88.679, "h": 42.1}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Model Context Protocol",
+   "items": [
+    {"k": "pic", "src": "img/9ec075113e.png", "alt": "Diagram: MCP as a standardized protocol with bidirectional data flow between AI applications (chat interfaces, IDEs and code editors, other AI applications) and data sources and tools (data and file systems, development tools, productivity tools).", "x": 7.332, "y": 20.097, "w": 85.392, "h": 33.303},
+    {"k": "shape", "x": 6.134, "y": 11.3, "w": 89.382, "h": 10.51, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems. ", "sz": 2.017}]}, {"al": "l", "r": [{"t": "Using MCP, LLMs like Claude or ChatGPT can connect to data sources, tools and workflows (e.g. specialized prompts)—enabling them to access key information and perform tasks.", "sz": 2.017}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "MCP Server",
+   "items": [
+    {"k": "shape", "x": 5.905, "y": 11.809, "w": 88.187, "h": 40.595, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "MCP servers can provide three main types of capabilities:", "sz": 2.916}], "pl": 0.0, "in": 0.0, "ls": 1.0}, {"al": "l", "r": [{"t": "Resources", "sz": 2.916, "b": 1, "href": "https://modelcontextprotocol.io/docs/learn/server-concepts#resources", "c": "#115C2E", "u": 1}, {"t": ": File-like data that can be read by clients (like API responses or file contents)", "sz": 2.916}], "ls": 1.0, "bu": "•", "pl": 2.0, "in": -2.0}, {"al": "l", "r": [{"t": "Tools", "sz": 2.916, "b": 1, "href": "https://modelcontextprotocol.io/docs/learn/server-concepts#tools", "c": "#115C2E", "u": 1}, {"t": ": Functions that can be called by the LLM (with user approval)", "sz": 2.916}], "ls": 1.0, "bu": "•", "pl": 2.0, "in": -2.0}, {"al": "l", "r": [{"t": "Prompts", "sz": 2.916, "b": 1, "href": "https://modelcontextprotocol.io/docs/learn/server-concepts#prompts", "c": "#115C2E", "u": 1}, {"t": ": Pre-written templates that help users accomplish specific tasks", "sz": 2.916}], "ls": 1.0, "bu": "•", "pl": 2.0, "in": -2.0}, {"al": "l", "r": [{"t": "", "sz": 2.916}], "ls": 1.0}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0]}},
+    {"k": "shape", "x": 40.0, "y": 50.767, "w": 53.5, "h": 3.114, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "https://modelcontextprotocol.io/docs/develop/build-server", "sz": 1.945, "href": "https://modelcontextprotocol.io/docs/develop/build-server", "c": "#115C2E", "u": 1}, {"t": " ", "sz": 1.945}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375]}}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Stripe’s MCP Server",
+   "items": [
+    {"k": "pic", "src": "img/0da3226e41.png", "alt": "Architecture diagram of Stripe's AI assistant: a query goes through a classifier, retrieval from an index of docs, code examples and Discord threads, a reranker and a prompt to the LLM, with the answer streamed back.", "x": 30.983, "y": 11.3, "w": 65.792, "h": 35.445, "shadow": true},
+    {"k": "shape", "x": 51.252, "y": 50.188, "w": 42.152, "h": 3.212, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "https://stripe.dev/blog/stripes-ai-assistant-vs-code", "sz": 1.842, "href": "https://stripe.dev/blog/stripes-ai-assistant-vs-code", "c": "#115C2E", "u": 1}, {"t": " ", "sz": 1.842}]}], "a": "t", "i": [0.0, 0.0, 0.0, 0.0], "nw": 1}},
+    {"k": "shape", "x": 3.915, "y": 11.3, "w": 27.726, "h": 40.877, "g": "rect", "tx": {"p": [{"al": "l", "r": [{"t": "Classifier", "sz": 1.842, "b": 1}, {"t": ": We classify a query into categories (API Reference, Documentation, Coding Help, etc)", "sz": 1.842}]}, {"al": "l", "r": [{"t": "Retrieval", "sz": 1.842, "b": 1}, {"t": ": We continually tweak our index and query settings to improve our search. ", "sz": 1.842}]}, {"al": "l", "r": [{"t": "keyword search + embedding", "sz": 1.842}]}, {"al": "l", "r": [{"t": "Rerank", "sz": 1.842, "b": 1}, {"t": ": The process of reordering search results after retrieval; Page Rank", "sz": 1.842}]}, {"al": "l", "r": [{"t": "Prompt", "sz": 1.842, "b": 1}, {"t": ": We build a prompt combining the relevant document sources, code snippet examples, user code, and the user’s question, send the full prompt to an LLM (currently Claude Sonnet)", "sz": 1.842}]}], "a": "t", "i": [0.75, 0.375, 0.75, 0.375]}}
+   ]
+  },
+  {
+   "layout": "image",
+   "title": "Generative Engine Optimization (GEO)",
+   "image": "img/corpin-33.png",
+   "alt": "Title slide of corp’in: Winning AI Search: GEO. Generative engine optimization refers to refining content to improve its presence across generative AI platforms such as Google’s AI Overviews and AI Mode, ChatGPT, Claude, Perplexity and other LLM-driven engines.",
+   "source": "Slides: corp’in"
+  },
+  {
+   "layout": "image",
+   "title": "AI Chatbots Take Over Search",
+   "image": "img/corpin-34.png",
+   "alt": "Projected 25% decline in traditional search volume and 50% drop in organic traffic by 2026 (Gartner, 2024), 13% more zero-click searches (Similarweb, 2025). Line chart January 2024 to May 2025: ChatGPT prompts up 212%, Google searches down 5%.",
+   "source": "Slides: corp’in"
+  },
+  {
+   "layout": "image",
+   "title": "How LLMs Retrieve Company Websites Today",
+   "image": "img/corpin-35.png",
+   "alt": "Flow: a user asks for a Breitling watch, the agent fetches breitling.com, the LLM receives the entire static HTML without context and returns information without context; warnings about token overload, hallucinations and stale data.",
+   "source": "Slides: corp’in"
+  },
+  {
+   "layout": "image",
+   "title": "How an MCP Layer Boosts AI Answers",
+   "image": "img/corpin-36.png",
+   "alt": "Flow: the agent calls a tool such as Get_Watch(CLASSIC) on an MCP layer in front of the Breitling website; the MCP layer offers an API, tools and resources, and the LLM returns catalog resources with structured data.",
+   "source": "Slides: corp’in"
+  },
+  {
+   "layout": "canvas",
+   "title": "The other side of GEO",
+   "items": [
+    {"k": "pic", "src": "img/510d500740.svg", "alt": "ranQ logo.", "x": 7.638, "y": 19.766, "w": 63.742, "h": 16.711}
+   ]
+  },
+  {
+   "layout": "canvas",
+   "title": "Two groups having the same service?",
+   "items": [
+    {"k": "pic", "src": "img/0f1261c63d.png", "alt": "Cartoon in the style of a fighting game: two MCP servers face each other under a K.O. banner, with a trophy labelled RANKS LODGE and characters named Claude and Gemini in the crowd.", "x": 18.425, "y": 11.3, "w": 63.15, "h": 42.1, "shadow": true}
+   ]
+  },
+  {
+   "layout": "questions",
+   "title": "Any Questions / Comments / Doubts / Concerns?"
+  }
+ ],
+ "ref_label": "Exercise 10"
+}
