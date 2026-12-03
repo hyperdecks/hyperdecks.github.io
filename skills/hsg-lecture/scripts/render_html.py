@@ -1226,9 +1226,10 @@ class Html:
     def l_canvas(self, s):
         out = ""
         for n, it in enumerate(s.get("items", [])):
-            if it["k"] == "shape":                         # a horizontal or vertical line has no area; give it a hairline box
+            kind = it["k"]
+            if kind == "shape":                            # a horizontal or vertical line has no area; give it a hairline box
                 it = {**it, "w": max(it["w"], .05), "h": max(it["h"], .05)}
-            out += getattr(self, "cv_" + {"shape": "shape", "pic": "pic", "table": "table"}[it["k"]])(*((it, n) if it["k"] == "shape" else (it,)))
+            out += getattr(self, "cv_" + {"shape": "shape", "pic": "pic", "table": "table"}[kind])(*((it, n) if kind == "shape" else (it,)))
         head = f'<div class="headrow"><div><h2>{self.htitle(s["title"])}</h2></div></div>' if s.get("title") else ""
         return head + f'<div class="cv">{out}</div>'
 

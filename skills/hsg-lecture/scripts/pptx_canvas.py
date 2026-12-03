@@ -25,6 +25,7 @@ import json
 import math
 import re
 from pathlib import Path
+from typing import Any
 
 from lxml import etree
 from pptx import Presentation
@@ -49,6 +50,7 @@ def warn(msg):
 class Ctx:
     def __init__(self, prs, slide):
         self.k = 100 / prs.slide_width          # U per EMU
+        self.part = slide.part                  # resolves the links of the slide
         self.pt = self.k * 12700                # U per pt: 1/9.6 on a 13.33in slide, 1/7.2 on a 10in slide
         self.defsz = {}                         # default type size of text boxes per level (presentation defaultTextStyle)
         dts = prs.part._element.find("p:defaultTextStyle", NS)
@@ -59,7 +61,7 @@ class Ctx:
         from pptx.opc.constants import RELATIONSHIP_TYPE as RT
         theme = etree.fromstring(slide.slide_layout.slide_master.part.part_related_by(RT.THEME).blob)
         self.theme = {}
-        for c in theme.find(".//a:clrScheme", NS):
+        for c in theme.iterfind(".//a:clrScheme/*", NS):
             name = etree.QName(c).localname
             e = c[0]
             self.theme[name] = e.get("val") if etree.QName(e).localname == "srgbClr" else e.get("lastClr", "000000")
@@ -219,7 +221,7 @@ def text_of(ctx, el, tx, placeholder=False, default_col=None, inh=()):
                 if c:
                     run["c"] = c[0]
                 hl = rPr.find("a:hlinkClick", NS)
-                rel = getattr(ctx, "part", None) and hl is not None and ctx.part.rels.get(hl.get(f"{{{R}}}id"))
+                rel = hl is not None and ctx.part.rels.get(hl.get(f"{{{R}}}id"))
                 if rel and rel.is_external:                  # a link, coloured and underlined as PowerPoint shows it
                     run["href"] = rel.target_ref
                     run["c"] = "#" + ctx.theme.get("hlink", "0563C1")   # PowerPoint ignores the run colour on a link
@@ -238,7 +240,7 @@ def text_of(ctx, el, tx, placeholder=False, default_col=None, inh=()):
             if t.strip():
                 any_text = True
             runs.append(run)
-        any_text_p = any(r.get("t", "").strip() for r in runs)
+        any_text_p = any(str(r.get("t", "")).strip() for r in runs)
         if not runs:                                  # an empty paragraph keeps its height
             e = p.find("a:endParaRPr", NS)
             sz = (int(e.get("sz")) / 100 if e is not None and e.get("sz") else base) * scale
@@ -277,7 +279,7 @@ def text_of(ctx, el, tx, placeholder=False, default_col=None, inh=()):
                     para[key] = round(int(e.get("val")) / 100 * ctx.pt * scale, 3)
                 e = pPr.find(f"a:{tag}/a:spcPct", NS)
                 if e is not None:
-                    para[key] = round(int(e.get("val")) / 100000 * next((r["sz"] for r in runs if "sz" in r), 1.9) * 1.2, 3)
+                    para[key] = round(int(e.get("val")) / 100000 * float(next((r["sz"] for r in runs if "sz" in r), 1.9)) * 1.2, 3)
         paras.append(para)
     if not any_text:
         return None
@@ -442,7 +444,7 @@ def animation_steps(slide, hu=56.25):
                         warn(f"an entrance or exit effect (preset {eff.get('presetID')}) that moves or scales is played as a fade")
                 elif cls == "path":
                     m = next((b for b, _ in bh if etree.QName(b).localname == "animMotion"), None)
-                    rec.update(k="path", pts=_path_points(m.get("path", ""), hu))
+                    rec.update(k="path", pts=_path_points("" if m is None else m.get("path", ""), hu))
                 elif cls == "emph" and any(etree.QName(b).localname == "animRot" for b, _ in bh):
                     b = next(b for b, _ in bh if etree.QName(b).localname == "animRot")
                     rec.update(k="rot", by=round(int(b.get("by", "0")) / 60000, 2))
@@ -630,15 +632,15 @@ class Walker:
                 c = sl.find(f"{{{DGM}}}txFillClrLst")
                 if c is not None and len(c):
                     txfill[sl.get("name")] = c[0]
-        lbl = {pt.get("modelId"): pt.find(f"{{{DGM}}}prSet").get("presStyleLbl")
-               for pt in data.iter(f"{{{DGM}}}pt") if pt.find(f"{{{DGM}}}prSet") is not None}
+        lbl = {pt.get("modelId"): ps.get("presStyleLbl")
+               for pt in data.iter(f"{{{DGM}}}pt") if (ps := pt.find(f"{{{DGM}}}prSet")) is not None}
         ext = data.find(f".//{{{DSP}}}dataModelExt")
         if ext is None:
             warn("a SmartArt diagram without a saved drawing was skipped (open and save the file in PowerPoint)")
             return
         drawing = etree.fromstring(sh.part.related_part(ext.get("relId")).blob)
-        assoc = {pt.get("modelId"): pt.find(f"{{{DGM}}}prSet").get("presAssocID")
-                 for pt in data.iter(f"{{{DGM}}}pt") if pt.get("type") == "pres" and pt.find(f"{{{DGM}}}prSet") is not None}
+        assoc = {pt.get("modelId"): ps.get("presAssocID")
+                 for pt in data.iter(f"{{{DGM}}}pt") if pt.get("type") == "pres" and (ps := pt.find(f"{{{DGM}}}prSet")) is not None}
         k = self.ctx.k
         for sp in drawing.iter(f"{{{DSP}}}sp"):
             sp = etree.fromstring(etree.tostring(sp))
@@ -859,7 +861,6 @@ def convert_slide(pptx_path, num, imgdir, imgrel):
     prs = Presentation(pptx_path)
     slide = prs.slides[num - 1]
     ctx = Ctx(prs, slide)
-    ctx.part = slide.part
     steps, exits, paras, anims = animation_steps(slide, prs.slide_height * ctx.k)
     w = Walker(ctx, slide, num, imgdir, imgrel, {}, {}, {}, {})
     if slide._element.get("showMasterSp") != "0":       # texts the layout draws on every slide, e.g. a date
@@ -938,7 +939,7 @@ def main():
     ap.add_argument("--title", help="set the headline instead of the one of the .pptx")
     a = ap.parse_args()
     path = Path(a.deck).resolve()
-    deck = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
+    deck: dict[str, Any] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
         "title": "Canvas test", "lang": "en", "slides": []}
     imgdir = path.parent / "img"
     imgdir.mkdir(exist_ok=True)

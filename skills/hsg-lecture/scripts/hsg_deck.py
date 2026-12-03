@@ -232,7 +232,7 @@ def check(deck, base):
         _keys(s, req | {"layout"}, opt | COMMON, w, errors)
         num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
         for i, it in enumerate(s.get("decor", []) if isinstance(s.get("decor", []), list) else [None], 1):
-            if _keys(it, {"x", "y", "size"}, {"emoji", "rot"}, f"{w}, decor {i}", errors) and not all(
+            if _keys(it, {"x", "y", "size"}, {"emoji", "rot"}, f"{w}, decor {i}", errors) and isinstance(it, dict) and not all(
                     num(it[k]) for k in ("x", "y", "size") if k in it):
                 errors.append(f"{w}, decor {i}: 'x', 'y' (percent of the slide) and 'size' (U) are numbers")
         if lay == "gallery" and s.get("style", "photos") not in ("photos", "qr"):

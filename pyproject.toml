@@ -3,10 +3,21 @@ name = "hyperdecks"
 version = "0.1.0"
 description = "Scripts of the slide skills and events on hyperdecks.github.io"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "imageio-ffmpeg>=0.8.2",
+    "lxml>=6.2.1",
+    "pillow>=13.0.0",
+    "playwright>=1.65.3",
+    "python-pptx>=1.0.2",
+    "segno>=1.6.6",
+]
 
 [dependency-groups]
-dev = ["ruff==0.17.6"]
+dev = [
+    "lxml-stubs>=0.5.1",
+    "ruff==0.17.6",
+    "ty==1.0.0",
+]
 
 [tool.uv]
 package = false

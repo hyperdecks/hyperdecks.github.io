@@ -193,7 +193,7 @@ def image(x, y, w, h, path, clip=None, mime="image/jpeg"):
 
 def jpeg_bytes(path, width):
     im = Image.open(path).convert("RGB")
-    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    im = im.resize((width, round(im.height * width / im.width)), Image.Resampling.LANCZOS)
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=82)
     return buf.getvalue()
