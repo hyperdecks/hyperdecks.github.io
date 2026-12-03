@@ -148,7 +148,7 @@ def points_of(pts):
 def check(deck, base):
     """Return (errors, warnings). Errors stop the render; warnings are design and structure tells to fix or justify."""
     errors, warnings = [], []
-    if not _keys(deck, {"title", "slides"}, {"lang", "footer", "theme", "ref_label", "autoadvance", "pdf", "pdf_version"}, "deck", errors):
+    if not _keys(deck, {"title", "slides"}, {"lang", "footer", "theme", "css", "ref_label", "autoadvance", "pdf", "pdf_version"}, "deck", errors):
         return errors, warnings
     if "autoadvance" in deck and not (isinstance(deck["autoadvance"], (int, float)) and not isinstance(deck["autoadvance"], bool)
                                       and deck["autoadvance"] > 0):
@@ -162,6 +162,8 @@ def check(deck, base):
         errors.append("deck: 'pdf_version' must be a text (e.g. a date) and needs 'pdf'")
     if "theme" in deck and not (isinstance(deck["theme"], str) and (base / deck["theme"]).is_file()):
         errors.append(f"deck: theme file not found: {deck['theme']}")
+    if "css" in deck and not (isinstance(deck["css"], str) and (base / deck["css"]).is_file()):
+        errors.append(f"deck: css file not found: {deck['css']}")
     slides = deck.get("slides") or []
     if not isinstance(slides, list) or not slides:
         errors.append("deck: 'slides' must be a list with at least one slide")

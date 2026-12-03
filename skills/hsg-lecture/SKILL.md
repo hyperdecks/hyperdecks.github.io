@@ -40,6 +40,8 @@ One JSON file, `deck.json`. Image paths are relative to the folder of the deck.
 
 `theme` is optional: a CSS file (path relative to the deck) set on top of the template, for an event with its own look, e.g. `events/theme/legalhackathons.css`. It may use the unit `U` and link fonts with `url()`; those files are copied into `html/assets/`. A theme changes colours and fonts only, never sizes; only use one when the user asks for another look.
 
+`css` is optional: a CSS file (path relative to the deck) with layout changes for this deck only, e.g. a wider table column: `#s7 col:first-child{width:20%}` (slide N is `#sN`). It comes after everything else, so its rules win; it may use the unit `U`. A change that only one deck needs goes here, never into the scripts. The scripts change only for a new kind of content that more decks will use.
+
 Every slide has `layout` and `title`, and optionally:
 
 | Field | Meaning |
@@ -121,7 +123,7 @@ Headline under 80 characters (140 on `quote`), not in capitals. Words per slide:
 5. **Render** with screenshots: `python scripts/render_html.py deck.json --shots <folder outside the repo>`. On an overflow error, shorten the text or split the slide; never change sizes. A thin slide needs its picture, example or question, or a merge with a neighbour (`menu`, `task` and the bare `questions` slide are thin on purpose). After changing a few slides, add `--slides 2,4-6` to take screenshots of only those (a few seconds instead of a minute; the other screenshots stay, no contact sheets). Every render also checks the HTML with html-validate (through `npx`, rules in `html-validate.json`) and prints the findings per rule; they do not stop the render yet.
 6. **Look at every slide** (`slide-NN.png`) and at the phone view (`contact-phone-NN.png`). Nothing may be cut off, overlap or sit oddly, and no box may be louder than its content deserves. Fix and render again.
 7. **Alt text.** Every picture in the deck has its `alt` in the deck, describing only what is visible.
-8. **Report** the path of `deck.json` and `html/index.html`, the slides with their headlines, what the writing check changed, and any warning that stays and why. If something in the design looks wrong, say what and why and propose a change; do not edit the scripts on your own.
+8. **Report** the path of `deck.json` and `html/index.html`, the slides with their headlines, what the writing check changed, and any warning that stays and why. If something in the design looks wrong, say what and why and propose a change; do not edit the scripts on your own. A layout change for one deck goes into its `css` file.
 
 ## Setup (once)
 

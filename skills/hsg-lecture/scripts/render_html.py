@@ -14,7 +14,7 @@ slide at a time, filling the window with the content in one column; a slide tall
 within itself. Printing gives one slide per page (PDF).
 Keys: arrows or space to move, O overview, F full screen, N speaker notes (a button in the panel moves them to their own window).
 """
-import argparse, collections, html, json, math, re, shutil, subprocess, sys, tempfile
+import argparse, collections, hashlib, html, json, math, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -559,6 +559,9 @@ function fitCanvas(s){const cv=s.querySelector('.cv');if(!fontsOk||!cv||!cv.clie
  slides.filter(s=>s.dataset.from).forEach(async s=>{try{
   const base=new URL(s.dataset.from,location.href),doc=await get(s.dataset.from);
   const src=[...doc.querySelectorAll('section.slide')].find(x=>x.dataset.id===s.dataset.sid);if(!src)throw 0;
+  const lay=doc.getElementById('layout');if(lay&&!doc.layoutTaken){doc.layoutTaken=1;const st=document.createElement('style');
+   st.textContent=lay.textContent.replace(/url\(["']?([^"')]+)["']?\)/g,(m,v)=>`url("${new URL(v,base).href}")`);
+   (document.getElementById('layout')||document.head.lastChild).after(st)}
   const fr=s.querySelector('.frame');fr.innerHTML=src.querySelector('.frame').innerHTML;
   fr.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
   fr.querySelectorAll('[src],[href],[poster]').forEach(e=>{for(const a of['src','href','poster']){const v=e.getAttribute(a);
@@ -1270,6 +1273,34 @@ class Html:
                 f'<span class="lab">{esc(where)}, slide {n}</span>{ext}</a>')
         return attrs, note
 
+    @staticmethod
+    def lift_styles(markup):
+        """Move every style="..." of the slides into one class rule each. The name is a hash of the declarations, so the
+        same name means the same rule in every deck (a transcluded slide brings the rules of its own deck along).
+        The rules are not in a cascade layer, so they win over the template (in @layer template) as the style
+        attributes did; the template's !important rules still win over them, as before."""
+        rules = {}
+
+        def tag(m):
+            t, raw = m.group(0), m.group(1)
+            decl = html.unescape(raw)
+            name = "y" + hashlib.sha1(decl.encode()).hexdigest()[:8]
+            rules[name] = decl
+            t = t.replace(f' style="{raw}"', "", 1)
+            c = re.search(r'\sclass="([^"]*)"', t)
+            if c:
+                return t[:c.end() - 1] + " " + name + t[c.end() - 1:]
+            return re.sub(r"^<[a-zA-Z][\w-]*", lambda n: n.group(0) + f' class="{name}"', t, count=1)
+        markup = re.sub(r'<[a-zA-Z][^<>]*?\sstyle="([^"]*)"[^<>]*>', tag, markup)
+        return markup, "".join(f".{k}{{{v}}}\n" for k, v in rules.items())
+
+    def deck_css(self):
+        """An optional CSS file of the deck ("css" in deck.json) for its own layout changes: it comes last, so it can
+        change anything, and a small change for one deck needs no change to this script."""
+        if not self.deck.get("css"):
+            return ""
+        return "\n<style>" + units((self.base / self.deck["css"]).read_text(encoding="utf-8")) + "</style>"
+
     def theme(self):
         """An optional theme: a CSS file named in the deck, set on top of the template; files it links with url() are copied."""
         if not self.deck.get("theme"):
@@ -1283,7 +1314,7 @@ class Html:
             src = (path.parent / ref).resolve()
             shutil.copyfile(src, self.assets / src.name)
             return f'url("assets/{src.name}")'
-        return "\n<style>" + units(re.sub(r"url\(([^)]+)\)", copy, path.read_text(encoding="utf-8"))) + "</style>"
+        return "\n<style>@layer theme{" + units(re.sub(r"url\(([^)]+)\)", copy, path.read_text(encoding="utf-8"))) + "}</style>"
 
     def page(self):
         d = self.deck
@@ -1336,6 +1367,8 @@ class Html:
             sections += (f'<section class="slide l-{lay}{bare}{" active" if n == 1 else ""}" id="s{n}" data-title="{esc(plain(s["title"]) or f"Slide {n}")}"{t}{ds} '
                          f'aria-label="Slide {n} of {n_all}"><div class="frame">{inner}</div>{extra}{notes}</section>\n')
 
+        sections, layout = self.lift_styles(sections)
+
         def ico(paths, cls=""):
             c = f' class="{cls}"' if cls else ""
             return f'<svg{c} viewBox="0 0 24 24" aria-hidden="true">{paths}</svg>'
@@ -1368,7 +1401,8 @@ class Html:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(plain(d['title']))} | University of St.Gallen</title>
-<style>{css()}</style>{self.theme()}
+<style>@layer template,theme;@layer template{{{css()}}}</style>{self.theme()}
+<style id="layout">{layout}</style>{self.deck_css()}
 </head>
 <body>
 <main aria-label="{esc(plain(d['title']))}">
