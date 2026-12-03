@@ -3,6 +3,7 @@
  "lang": "en",
  "footer": "Advanced Software and Systems Engineering | Institute of Computer Science | University of St.Gallen",
  "ref_label": "Exercise 8",
+ "css": "deck.css",
  "slides": [
   {
    "layout": "title",
@@ -78,10 +79,6 @@
     "Decision",
     "Examples"
    ],
-   "widths": [
-    13,
-    87
-   ],
    "rows": [
     [
      "Events",
@@ -100,10 +97,6 @@
    "columns": [
     "Decision",
     "Examples"
-   ],
-   "widths": [
-    13,
-    87
    ],
    "rows": [
     [

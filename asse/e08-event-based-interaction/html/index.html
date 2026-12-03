@@ -114,6 +114,8 @@ table.t{width:100%;border-collapse:collapse;font-size:var(--s-mid);line-height:1
 .t tr+tr td{border-top:calc(.15*var(--u)) solid #fff}
 .t td:first-child{font-weight:700;color:var(--fg)}
 .t tr.light td{color:var(--quiet)}.t tr.light td:first-child{font-weight:400;color:var(--quiet)}
+/* column widths: a deck sets them in its css, e.g. [data-id=decisions] .t{--col-1:13%;--col-2:87%}; unset means automatic */
+.t col.c1{width:var(--col-1)}.t col.c2{width:var(--col-2)}.t col.c3{width:var(--col-3)}.t col.c4{width:var(--col-4)}.t col.c5{width:var(--col-5)}.t col.c6{width:var(--col-6)}
 .t.many{font-size:var(--s-sub)}
 .t.many td{padding:calc(.45*var(--u)) calc(1*var(--u))}
 
@@ -407,9 +409,13 @@ body.show-notes .notes-view{display:block}
 .ydaa2222d{text-align:left;padding-left:calc(2.2*var(--u));text-indent:calc(-2.2*var(--u));margin-top:calc(0.5*var(--u));font-size:calc(1.6*var(--u)*var(--f,1))}
 .y027c346e{width:calc(2.2*var(--u));text-indent:0}
 .yaa985ea8{text-align:left;padding-left:calc(4.4*var(--u));text-indent:calc(-2.2*var(--u));margin-top:calc(0.2*var(--u));font-size:calc(1.6*var(--u)*var(--f,1))}
-.ye995ee2f{width:13%}
-.yb0655acd{width:87%}
 .y9f6f0018{padding-left:0}
+</style>
+<style>/* Layout changes for this deck only (see "css" in skills/hsg-lecture/SKILL.md) */
+
+/* the decision tables: a narrow first column for the decision number */
+[data-id=decisions-interaction] .t,
+[data-id=decisions-interaction-2] .t{--col-1:13%;--col-2:87%}
 </style>
 </head>
 <body>
@@ -493,7 +499,7 @@ body.show-notes .notes-view{display:block}
 <h2>Decisions I: Ecosystem Interaction Details</h2></div></div>
 <div class="main">
 <div class="tablewrap">
-<table class="t"><colgroup><col class="ye995ee2f"><col class="yb0655acd"></colgroup>
+<table class="t"><colgroup><col class="c1"><col class="c2"></colgroup>
 <thead>
 <tr><th>Decision</th><th>Examples</th></tr></thead>
 <tbody>
@@ -507,7 +513,7 @@ body.show-notes .notes-view{display:block}
 <h2>Decisions I: Ecosystem Interaction Details</h2></div></div>
 <div class="main">
 <div class="tablewrap">
-<table class="t"><colgroup><col class="ye995ee2f"><col class="yb0655acd"></colgroup>
+<table class="t"><colgroup><col class="c1"><col class="c2"></colgroup>
 <thead>
 <tr><th>Decision</th><th>Examples</th></tr></thead>
 <tbody>
@@ -524,7 +530,7 @@ body.show-notes .notes-view{display:block}
 <h2>Decisions II: Ecosystem Components</h2></div></div>
 <div class="main">
 <div class="tablewrap">
-<table class="t">
+<table class="t"><colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
 <thead>
 <tr><th>Component</th><th>Operator Examples</th><th>Instance Examples</th></tr></thead>
 <tbody>
@@ -542,7 +548,7 @@ body.show-notes .notes-view{display:block}
 <h2>Decisions II: Ecosystem Components</h2></div></div>
 <div class="main">
 <div class="tablewrap">
-<table class="t">
+<table class="t"><colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
 <thead>
 <tr><th>Component</th><th>Operator Examples</th><th>Instance Examples</th></tr></thead>
 <tbody>
