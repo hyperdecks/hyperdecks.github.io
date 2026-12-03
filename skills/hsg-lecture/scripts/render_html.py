@@ -14,7 +14,7 @@ slide at a time, filling the window with the content in one column; a slide tall
 within itself. Printing gives one slide per page (PDF).
 Keys: arrows or space to move, O overview, F full screen, N speaker notes (a button in the panel moves them to their own window).
 """
-import argparse, html, json, math, re, shutil, sys
+import argparse, collections, html, json, math, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1392,6 +1392,41 @@ class Html:
         return self.out / "index.html"
 
 
+HTML_VALIDATE = "html-validate@11.25.0"        # pinned, so a new release cannot change the findings on its own
+LINT_CONFIG = hd.ROOT / "html-validate.json"
+
+
+def lint(index):
+    """Check the rendered page with html-validate (through npx) and return its findings as "rule: message (line)".
+    Without Node it says so and returns None: the page is rendered, only not checked."""
+    if not shutil.which("npx"):
+        print("WARNING: npx not found, the HTML is not checked (install Node.js to check it)", file=sys.stderr)
+        return None
+    with tempfile.TemporaryDirectory() as tmp:       # a file, not stdout: Node cuts a long output to a pipe short
+        out = Path(tmp) / "findings.json"
+        r = subprocess.run(["npx", "--yes", HTML_VALIDATE, "--config", str(LINT_CONFIG), "--formatter", f"json={out}", str(index)],
+                           capture_output=True, text=True, check=False)
+        text = out.read_text(encoding="utf-8") if out.exists() else ""
+    try:
+        results = json.loads(text)
+    except json.JSONDecodeError:
+        print(f"WARNING: html-validate gave no result, the HTML is not checked:\n{r.stderr.strip()}", file=sys.stderr)
+        return None
+    return [f"{m['ruleId']}: {m['message']} (line {m['line']})" for f in results for m in f["messages"]]
+
+
+def lint_report(findings):
+    """Print the number of findings per rule. The findings do not stop the render yet (issue #6)."""
+    if not findings:
+        if findings is not None:
+            print("HTML check (html-validate): no findings")
+        return
+    rules = collections.Counter(f.split(":", 1)[0] for f in findings)
+    print(f"HTML check (html-validate): {len(findings)} findings")
+    for rule, n in rules.most_common():
+        print(f"  {n:6d}  {rule}")
+
+
 OVERFLOW_JS = """() => {
   const s=document.querySelector('.slide.active'), f=s.querySelector('.frame'), bad=[];
   const fr=f.getBoundingClientRect();
@@ -1552,6 +1587,7 @@ def main():
     index = Html(deck, base, out).write()
     print(f"Saved {index} ({len(deck['slides'])} slides)")
     hd.report(warnings)
+    lint_report(lint(index))
     if a.shots:
         n = len(deck["slides"])
         sel = None
