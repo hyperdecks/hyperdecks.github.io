@@ -19,7 +19,9 @@ The fields of each layout are listed in LAYOUTS below and explained in SKILL.md.
 
   python hsg_deck.py deck.json            # check a deck without rendering
 """
-import json, re, sys
+import json
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -148,7 +150,7 @@ def points_of(pts):
 def check(deck, base):
     """Return (errors, warnings). Errors stop the render; warnings are design and structure tells to fix or justify."""
     errors, warnings = [], []
-    if not _keys(deck, {"title", "slides"}, {"lang", "footer", "theme", "ref_label", "autoadvance", "pdf", "pdf_version"}, "deck", errors):
+    if not _keys(deck, {"title", "slides"}, {"lang", "footer", "theme", "css", "ref_label", "autoadvance", "pdf", "pdf_version"}, "deck", errors):
         return errors, warnings
     if "autoadvance" in deck and not (isinstance(deck["autoadvance"], (int, float)) and not isinstance(deck["autoadvance"], bool)
                                       and deck["autoadvance"] > 0):
@@ -162,6 +164,8 @@ def check(deck, base):
         errors.append("deck: 'pdf_version' must be a text (e.g. a date) and needs 'pdf'")
     if "theme" in deck and not (isinstance(deck["theme"], str) and (base / deck["theme"]).is_file()):
         errors.append(f"deck: theme file not found: {deck['theme']}")
+    if "css" in deck and not (isinstance(deck["css"], str) and (base / deck["css"]).is_file()):
+        errors.append(f"deck: css file not found: {deck['css']}")
     slides = deck.get("slides") or []
     if not isinstance(slides, list) or not slides:
         errors.append("deck: 'slides' must be a list with at least one slide")
@@ -228,7 +232,7 @@ def check(deck, base):
         _keys(s, req | {"layout"}, opt | COMMON, w, errors)
         num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
         for i, it in enumerate(s.get("decor", []) if isinstance(s.get("decor", []), list) else [None], 1):
-            if _keys(it, {"x", "y", "size"}, {"emoji", "rot"}, f"{w}, decor {i}", errors) and not all(
+            if _keys(it, {"x", "y", "size"}, {"emoji", "rot"}, f"{w}, decor {i}", errors) and isinstance(it, dict) and not all(
                     num(it[k]) for k in ("x", "y", "size") if k in it):
                 errors.append(f"{w}, decor {i}: 'x', 'y' (percent of the slide) and 'size' (U) are numbers")
         if lay == "gallery" and s.get("style", "photos") not in ("photos", "qr"):
@@ -342,9 +346,9 @@ def check(deck, base):
             if ba is not None and not (isinstance(ba, int) and 1 <= ba < len(items)):
                 errors.append(f"{w}: 'break_after' must be the number of an item before the break")
             for i, a in enumerate(s.get("assignments", []), 1):
-                if _keys(a, {"title", "from", "to"}, set(), f"{w}, assignment {i}", errors):
-                    if not (isinstance(a["from"], int) and isinstance(a["to"], int) and 1 <= a["from"] <= a["to"] <= len(items)):
-                        errors.append(f"{w}, assignment {i}: 'from' and 'to' are item numbers, from <= to")
+                if (_keys(a, {"title", "from", "to"}, set(), f"{w}, assignment {i}", errors)
+                        and not (isinstance(a["from"], int) and isinstance(a["to"], int) and 1 <= a["from"] <= a["to"] <= len(items))):
+                    errors.append(f"{w}, assignment {i}: 'from' and 'to' are item numbers, from <= to")
             if len(s.get("assignments", [])) > 4:
                 warnings.append(f"{w}: more than 4 assignments do not fit beside the plan")
 
@@ -401,6 +405,10 @@ def check(deck, base):
                 errors.append(f"{w}: 'widths' must be a list with one positive number (a percentage) per column")
             elif len(rows) > 10:
                 warnings.append(f"{w}: {len(rows)} rows; at most 10 fit, split the table")
+            if isinstance(s.get("widths"), list) and len(s["widths"]) >= 2:
+                sel = f"[data-id={s['id']}]" if s.get("id") else "#sN"
+                warnings.append(f"{w}: 'widths' is the old way; set the widths in the deck's css instead, "
+                                f"e.g. {sel} .t{{--col-1:{s['widths'][0]}%;--col-2:{s['widths'][1]}%}}")
         if lay == "task" and s.get("url") and not str(s["url"]).startswith(("http://", "https://")):
             errors.append(f"{w}: 'url' must start with http:// or https://")
         if s.get("source_at") is not None and (s["source_at"] != "corner" or not s.get("source")):
@@ -460,8 +468,8 @@ def load(path):
     except (OSError, ValueError) as e:
         sys.exit(f"Could not read {path}: {e}")
     in_deck = [str(i) for i, s in enumerate(deck.get("slides", []), 1) if isinstance(s, dict) and s.get("notes")]
-    notes_warnings = [f"speaker notes in deck.json (slides {', '.join(in_deck)}) are published with the repo: "
-                      "move them to speaker-notes.md"] if in_deck else []
+    notes_warnings = [(f"speaker notes in deck.json (slides {', '.join(in_deck)}) are published with the repo: "
+                       "move them to speaker-notes.md")] if in_deck else []
     notes_warnings += load_notes(deck, path.parent / "speaker-notes.md")
     errors, warnings = check(deck, path.parent)
     warnings += notes_warnings

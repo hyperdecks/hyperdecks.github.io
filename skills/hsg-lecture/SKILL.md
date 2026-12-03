@@ -40,6 +40,10 @@ One JSON file, `deck.json`. Image paths are relative to the folder of the deck.
 
 `theme` is optional: a CSS file (path relative to the deck) set on top of the template, for an event with its own look, e.g. `events/theme/legalhackathons.css`. It may use the unit `U` and link fonts with `url()`; those files are copied into `html/assets/`. A theme changes colours and fonts only, never sizes; only use one when the user asks for another look.
 
+`css` is optional: a CSS file (path relative to the deck, usually `deck.css`) with layout changes for this deck only. It comes after everything else, so its rules win; it may use the unit `U`. Select a slide by its `id`, `[data-id=decisions] .t{…}`, so the rule stays right when slides move (`#sN` is slide N and changes when a slide is added before it). What a deck's CSS can set:
+
+* Table column widths: `--col-1` to `--col-6` on `.t`, e.g. `[data-id=decisions] .t{--col-1:13%;--col-2:87%}`. Unset columns size themselves. A change that only one deck needs goes here, never into the scripts. The scripts change only for a new kind of content that more decks will use.
+
 Every slide has `layout` and `title`, and optionally:
 
 | Field | Meaning |
@@ -62,7 +66,7 @@ A line break in a title is written as `\n`, and `**words**` in a title is set bo
 | `syllabus` | the course plan | `items` (`date`, `title`, `kind`: `lecture` default or `exercise`), `current` (number of today's session, or a list), `break_after` (number of the session before a break), `assignments` (`title`, `from`, `to`: session numbers the assignment runs over) |
 | `menu` | today's topics in a green frame | `items` (2 to 8 strings), `current` (number of the topic now starting, shown green) |
 | `text` | running text or points, with an optional picture, box or code on the right | `paragraphs`, `points`, `defs` (pairs `[term, detail]`, set as two columns), `groups` (`heading`, `points`, `paragraphs`), `tiles` (exactly 3 `{"icon", "text"}` side by side; `icon` is an emoji, or `dot` for a coloured dot), `after` (one line under the content), `aside` (see below). Needs `paragraphs`, `points`, `defs`, `groups` or `tiles`. |
-| `table` | a table with a green header row | `columns` (2 to 6 headings), `rows` (lists of cells; the first column is bold), `after` |
+| `table` | a table with a green header row | `columns` (2 to 6 headings), `rows` (lists of cells; the first column is bold; `{"cells": [...], "light": true}` sets a row in lighter type, for rows that matter less), `after`. Column widths go in the deck's `css` (`--col-1` …); the old field `widths` still works but gets a warning |
 | `code` | a program and what to look at in it | `code` (string, `\n` between lines), `paragraphs`, `points`, `style` (`outline` default, `teal`), `caption` (e.g. a link to godbolt.org) |
 | `quiz` | 2 to 5 questions for the room, in green boxes | `items` (strings), `aside` (a picture: `image`, `alt`, `caption`) |
 | `image` | one large picture | `image`, `alt`, `caption`, `shadow` (false for drawings on white) |
@@ -118,10 +122,10 @@ Headline under 80 characters (140 on `quote`), not in capitals. Words per slide:
 2. **Outline the deck** as a list of headlines, one message per slide, in the order of the lecture. Choose the layout that shows the message, following the design rules above. About 1.5 to 2 minutes per slide, more for slides with a question to the room.
 3. **Write the texts and run the writing check (mandatory, every time).** Read `references/writing.md` in this skill folder and apply it to every headline and text of the deck, also when you only change a text and render again. Do not replace it with another skill.
 4. **Write `deck.json`** and check it without rendering: `python scripts/hsg_deck.py deck.json`. Errors stop the render. Fix the warnings, or keep one only with a reason you report.
-5. **Render** with screenshots: `python scripts/render_html.py deck.json --shots <folder outside the repo>`. On an overflow error, shorten the text or split the slide; never change sizes. A thin slide needs its picture, example or question, or a merge with a neighbour (`menu`, `task` and the bare `questions` slide are thin on purpose). After changing a few slides, add `--slides 2,4-6` to take screenshots of only those (a few seconds instead of a minute; the other screenshots stay, no contact sheets).
+5. **Render** with screenshots: `python scripts/render_html.py deck.json --shots <folder outside the repo>`. On an overflow error, shorten the text or split the slide; never change sizes. A thin slide needs its picture, example or question, or a merge with a neighbour (`menu`, `task` and the bare `questions` slide are thin on purpose). After changing a few slides, add `--slides 2,4-6` to take screenshots of only those (a few seconds instead of a minute; the other screenshots stay, no contact sheets). Every render also checks the HTML with html-validate (through `npx`, rules in `html-validate.json`) and prints the findings per rule; they do not stop the render yet.
 6. **Look at every slide** (`slide-NN.png`) and at the phone view (`contact-phone-NN.png`). Nothing may be cut off, overlap or sit oddly, and no box may be louder than its content deserves. Fix and render again.
 7. **Alt text.** Every picture in the deck has its `alt` in the deck, describing only what is visible.
-8. **Report** the path of `deck.json` and `html/index.html`, the slides with their headlines, what the writing check changed, and any warning that stays and why. If something in the design looks wrong, say what and why and propose a change; do not edit the scripts on your own.
+8. **Report** the path of `deck.json` and `html/index.html`, the slides with their headlines, what the writing check changed, and any warning that stays and why. If something in the design looks wrong, say what and why and propose a change; do not edit the scripts on your own. A layout change for one deck goes into its `css` file.
 
 ## Setup (once)
 

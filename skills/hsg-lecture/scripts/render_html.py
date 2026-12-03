@@ -14,7 +14,17 @@ slide at a time, filling the window with the content in one column; a slide tall
 within itself. Printing gives one slide per page (PDF).
 Keys: arrows or space to move, O overview, F full screen, N speaker notes (a button in the panel moves them to their own window).
 """
-import argparse, html, json, math, re, shutil, sys
+import argparse
+import collections
+import hashlib
+import html
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -152,6 +162,8 @@ table.t{width:100%;border-collapse:collapse;font-size:var(--s-mid);line-height:1
 .t tr+tr td{border-top:.15U solid #fff}
 .t td:first-child{font-weight:700;color:var(--fg)}
 .t tr.light td{color:var(--quiet)}.t tr.light td:first-child{font-weight:400;color:var(--quiet)}
+/* column widths: a deck sets them in its css, e.g. [data-id=decisions] .t{--col-1:13%;--col-2:87%}; unset means automatic */
+.t col.c1{width:var(--col-1)}.t col.c2{width:var(--col-2)}.t col.c3{width:var(--col-3)}.t col.c4{width:var(--col-4)}.t col.c5{width:var(--col-5)}.t col.c6{width:var(--col-6)}
 .t.many{font-size:var(--s-sub)}
 .t.many td{padding:.45U 1U}
 
@@ -559,6 +571,9 @@ function fitCanvas(s){const cv=s.querySelector('.cv');if(!fontsOk||!cv||!cv.clie
  slides.filter(s=>s.dataset.from).forEach(async s=>{try{
   const base=new URL(s.dataset.from,location.href),doc=await get(s.dataset.from);
   const src=[...doc.querySelectorAll('section.slide')].find(x=>x.dataset.id===s.dataset.sid);if(!src)throw 0;
+  const lay=doc.getElementById('layout');if(lay&&!doc.layoutTaken){doc.layoutTaken=1;const st=document.createElement('style');
+   st.textContent=lay.textContent.replace(/url\(["']?([^"')]+)["']?\)/g,(m,v)=>`url("${new URL(v,base).href}")`);
+   (document.getElementById('layout')||document.head.lastChild).after(st)}
   const fr=s.querySelector('.frame');fr.innerHTML=src.querySelector('.frame').innerHTML;
   fr.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
   fr.querySelectorAll('[src],[href],[poster]').forEach(e=>{for(const a of['src','href','poster']){const v=e.getAttribute(a);
@@ -742,8 +757,8 @@ def shape_paths(g, w, h, adj):
     if g == "cloud":
         return [_ell(w / 2, h / 2, w / 2, h / 2)]
     if g == "leftBrace":
-        return [f"M{_f(w)} 0C{_f(w * .4)} 0 {_f(w * .5)} {_f(h * .1)} {_f(w * .5)} {_f(h * .25)}V{_f(h * .4)}C{_f(w * .5)} {_f(h * .45)} {_f(w * .3)} {_f(h * .5)} 0 {_f(h * .5)}"
-                f"C{_f(w * .3)} {_f(h * .5)} {_f(w * .5)} {_f(h * .55)} {_f(w * .5)} {_f(h * .6)}V{_f(h * .75)}C{_f(w * .5)} {_f(h * .9)} {_f(w * .4)} {_f(h)} {_f(w)} {_f(h)}"]
+        return [(f"M{_f(w)} 0C{_f(w * .4)} 0 {_f(w * .5)} {_f(h * .1)} {_f(w * .5)} {_f(h * .25)}V{_f(h * .4)}C{_f(w * .5)} {_f(h * .45)} {_f(w * .3)} {_f(h * .5)} 0 {_f(h * .5)}"
+                f"C{_f(w * .3)} {_f(h * .5)} {_f(w * .5)} {_f(h * .55)} {_f(w * .5)} {_f(h * .6)}V{_f(h * .75)}C{_f(w * .5)} {_f(h * .9)} {_f(w * .4)} {_f(h)} {_f(w)} {_f(h)}")]
     if g == "mathEqual":
         th, gap = h * A("adj1", 23520), h * A("adj2", 11760)
         x0, x1 = w * (1 - .7349) / 2, w * (1 + .7349) / 2
@@ -804,7 +819,7 @@ class Html:
         return "" if url.startswith("#") else ' target="_blank" rel="noopener" title="Opens in a new tab"'
 
     def ref_chip(self, r):
-        folder, sid, tslide, tdeck = hd.resolve(r["to"], self.base)
+        _folder, _sid, tslide, tdeck = hd.resolve(r["to"], self.base)
         kind = r.get("kind", "see")
         word = {"recap": "Recap", "next": "Pointer", "see": "See also"}[kind]
         where = tdeck.get("ref_label") or plain(tdeck["title"])
@@ -818,6 +833,11 @@ class Html:
         """Escape a headline and apply its one inline mark, **bold**; a line break is written as \\n."""
         return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", esc(text)).replace("\n", "<br>")
 
+    def inline_ref(self, m):
+        """A [words](08#slide-id) link to another slide, as a link that opens in a new tab."""
+        u = self.ref_url(m.group(2))
+        return f'<a class="il" href="{u}"{self.new_tab(u)}>{m.group(1)}</a>'
+
     def mark(self, text):
         """Escape a text and apply the inline marks: **bold**, *italic*, `code`, ==marker==, x_{2}, 2^{n}, [link](url),
         [link](08#slide-id) for another slide (opens in a new tab)."""
@@ -825,7 +845,7 @@ class Html:
         codes = []
         t = re.sub(r"`([^`]+)`", lambda m: codes.append(m.group(1)) or f"\x00{len(codes) - 1}\x00", t)
         t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
-        t = hd.INLINE_REF.sub(lambda m: (lambda u: f'<a class="il" href="{u}"{self.new_tab(u)}>{m.group(1)}</a>')(self.ref_url(m.group(2))), t)
+        t = hd.INLINE_REF.sub(self.inline_ref, t)
         t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
         t = re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*", r"<em>\1</em>", t)
         t = re.sub(r"==([^=]+)==", r"<mark>\1</mark>", t)
@@ -975,7 +995,9 @@ class Html:
     def l_table(self, s):
         n = len(s["columns"])
         head = "".join(f"<th>{self.mark(c)}</th>" for c in s["columns"])
-        cols = "<colgroup>" + "".join(f'<col style="width:{w}%">' for w in s["widths"]) + "</colgroup>" if s.get("widths") else ""
+        cols = "<colgroup>" + "".join(f'<col class="c{k}">' for k in range(1, n + 1)) + "</colgroup>"
+        old = ";".join(f"--col-{k}:{w}%" for k, w in enumerate(s.get("widths", []), 1))   # the old field, as the same properties
+        old = f' style="{old}"' if old else ""
         rows = ""
         for r in s["rows"]:                            # a short row stretches its last cell; {"cells", "light"} sets a row in lighter type
             cells, light = (r["cells"], r.get("light")) if isinstance(r, dict) else (r, False)
@@ -984,7 +1006,7 @@ class Html:
             rows += f'<tr class="light">{tds}</tr>' if light else f"<tr>{tds}</tr>"
         many = " many" if len(s["rows"]) > 7 or len(s["columns"]) > 4 else ""
         after = f'<p class="after" style="padding-left:0">{self.mark(s["after"])}</p>' if s.get("after") else ""
-        return self.main(s, f'<div class="tablewrap"><table class="t{many}">{cols}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>{after}')
+        return self.main(s, f'<div class="tablewrap"><table class="t{many}"{old}>{cols}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>{after}')
 
     def l_code(self, s):
         code = self.code(s["code"], s.get("style", "outline"), s.get("caption"))
@@ -1208,9 +1230,10 @@ class Html:
     def l_canvas(self, s):
         out = ""
         for n, it in enumerate(s.get("items", [])):
-            if it["k"] == "shape":                         # a horizontal or vertical line has no area; give it a hairline box
+            kind = it["k"]
+            if kind == "shape":                            # a horizontal or vertical line has no area; give it a hairline box
                 it = {**it, "w": max(it["w"], .05), "h": max(it["h"], .05)}
-            out += getattr(self, "cv_" + {"shape": "shape", "pic": "pic", "table": "table"}[it["k"]])(*((it, n) if it["k"] == "shape" else (it,)))
+            out += getattr(self, "cv_" + {"shape": "shape", "pic": "pic", "table": "table"}[kind])(*((it, n) if kind == "shape" else (it,)))
         head = f'<div class="headrow"><div><h2>{self.htitle(s["title"])}</h2></div></div>' if s.get("title") else ""
         return head + f'<div class="cv">{out}</div>'
 
@@ -1226,7 +1249,7 @@ class Html:
         """A slide of another deck, transcluded in Ted Nelson's sense: stored once, in its own deck, and pulled in by reference
         each time this page opens (see TRANSCLUDE in the script). What is rendered here is the fallback, shown until the
         slide arrives and kept if it cannot (a page opened from disk, a deck that is offline)."""
-        folder, sid, tslide, tdeck = hd.resolve(s["to"], self.base)
+        _folder, _sid, tslide, tdeck = hd.resolve(s["to"], self.base)
         where = tdeck.get("ref_label") or plain(tdeck["title"])
         url = self.ref_url(s["to"])
         n = tdeck["slides"].index(tslide) + 1
@@ -1259,7 +1282,7 @@ class Html:
 
     def transclusion_attrs(self, s):
         """Data attributes and the origin line of a transcluded slide."""
-        folder, sid, tslide, tdeck = hd.resolve(s["to"], self.base)
+        _folder, sid, tslide, tdeck = hd.resolve(s["to"], self.base)
         where = tdeck.get("ref_label") or plain(tdeck["title"])
         url = self.ref_url(s["to"])
         n = tdeck["slides"].index(tslide) + 1
@@ -1269,6 +1292,43 @@ class Html:
                 f'title="Transcluded, not embedded: the original is {esc(where)}, slide {n}"><b>Transcluded, not embedded</b>'
                 f'<span class="lab">{esc(where)}, slide {n}</span>{ext}</a>')
         return attrs, note
+
+    @staticmethod
+    def lift_styles(markup):
+        """Move every style="..." of the slides into one class rule each. The name is a hash of the declarations, so the
+        same name means the same rule in every deck (a transcluded slide brings the rules of its own deck along).
+        The rules are not in a cascade layer, so they win over the template (in @layer template) as the style
+        attributes did; the template's !important rules still win over them, as before."""
+        rules = {}
+
+        def tag(m):
+            t, raw = m.group(0), m.group(1)
+            decl = html.unescape(raw)
+            name = "y" + hashlib.sha1(decl.encode()).hexdigest()[:8]
+            rules[name] = decl
+            t = t.replace(f' style="{raw}"', "", 1)
+            c = re.search(r'\sclass="([^"]*)"', t)
+            if c:
+                return t[:c.end() - 1] + " " + name + t[c.end() - 1:]
+            return re.sub(r"^<[a-zA-Z][\w-]*", lambda n: n.group(0) + f' class="{name}"', t, count=1)
+        markup = re.sub(r'<[a-zA-Z][^<>]*?\sstyle="([^"]*)"[^<>]*>', tag, markup)
+        return markup, "".join(f".{k}{{{v}}}\n" for k, v in rules.items())
+
+    @staticmethod
+    def break_lines(markup):
+        """Start each block element on its own line, so a diff of two renders shows the part of a slide that changed,
+        not one long line per slide. Only before block elements, where a line break shows nothing; never inside
+        <pre> (code keeps its spaces), <template> (speaker notes) or <svg>."""
+        keep = re.compile(r"(<pre\b.*?</pre>|<template\b.*?</template>|<svg\b.*?</svg>)", re.DOTALL)
+        block = re.compile(r"(?<!\n)<(?=(?:div|p|ul|ol|li|table|thead|tbody|tr|figure|nav|h[1-6]|section)\b)")
+        return "".join(part if k % 2 else block.sub("\n<", part) for k, part in enumerate(keep.split(markup)))
+
+    def deck_css(self):
+        """An optional CSS file of the deck ("css" in deck.json) for its own layout changes: it comes last, so it can
+        change anything, and a small change for one deck needs no change to this script."""
+        if not self.deck.get("css"):
+            return ""
+        return "\n<style>" + units((self.base / self.deck["css"]).read_text(encoding="utf-8")) + "</style>"
 
     def theme(self):
         """An optional theme: a CSS file named in the deck, set on top of the template; files it links with url() are copied."""
@@ -1283,7 +1343,7 @@ class Html:
             src = (path.parent / ref).resolve()
             shutil.copyfile(src, self.assets / src.name)
             return f'url("assets/{src.name}")'
-        return "\n<style>" + units(re.sub(r"url\(([^)]+)\)", copy, path.read_text(encoding="utf-8"))) + "</style>"
+        return "\n<style>@layer theme{" + units(re.sub(r"url\(([^)]+)\)", copy, path.read_text(encoding="utf-8"))) + "}</style>"
 
     def page(self):
         d = self.deck
@@ -1336,6 +1396,9 @@ class Html:
             sections += (f'<section class="slide l-{lay}{bare}{" active" if n == 1 else ""}" id="s{n}" data-title="{esc(plain(s["title"]) or f"Slide {n}")}"{t}{ds} '
                          f'aria-label="Slide {n} of {n_all}"><div class="frame">{inner}</div>{extra}{notes}</section>\n')
 
+        sections, layout = self.lift_styles(sections)
+        sections = self.break_lines(sections)
+
         def ico(paths, cls=""):
             c = f' class="{cls}"' if cls else ""
             return f'<svg{c} viewBox="0 0 24 24" aria-hidden="true">{paths}</svg>'
@@ -1368,7 +1431,8 @@ class Html:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(plain(d['title']))} | University of St.Gallen</title>
-<style>{css()}</style>{self.theme()}
+<style>@layer template,theme;@layer template{{{css()}}}</style>{self.theme()}
+<style id="layout">{layout}</style>{self.deck_css()}
 </head>
 <body>
 <main aria-label="{esc(plain(d['title']))}">
@@ -1390,6 +1454,41 @@ class Html:
             shutil.copyfile(hd.ASSETS / f, self.assets / f)
         (self.out / "index.html").write_text(self.page(), encoding="utf-8")
         return self.out / "index.html"
+
+
+HTML_VALIDATE = "html-validate@11.25.0"        # pinned, so a new release cannot change the findings on its own
+LINT_CONFIG = hd.ROOT / "html-validate.json"
+
+
+def lint(index):
+    """Check the rendered page with html-validate (through npx) and return its findings as "rule: message (line)".
+    Without Node it says so and returns None: the page is rendered, only not checked."""
+    if not shutil.which("npx"):
+        print("WARNING: npx not found, the HTML is not checked (install Node.js to check it)", file=sys.stderr)
+        return None
+    with tempfile.TemporaryDirectory() as tmp:       # a file, not stdout: Node cuts a long output to a pipe short
+        out = Path(tmp) / "findings.json"
+        r = subprocess.run(["npx", "--yes", HTML_VALIDATE, "--config", str(LINT_CONFIG), "--formatter", f"json={out}", str(index)],
+                           capture_output=True, text=True, check=False)
+        text = out.read_text(encoding="utf-8") if out.exists() else ""
+    try:
+        results = json.loads(text)
+    except json.JSONDecodeError:
+        print(f"WARNING: html-validate gave no result, the HTML is not checked:\n{r.stderr.strip()}", file=sys.stderr)
+        return None
+    return [f"{m['ruleId']}: {m['message']} (line {m['line']})" for f in results for m in f["messages"]]
+
+
+def lint_report(findings):
+    """Print the number of findings per rule. The findings do not stop the render yet (issue #6)."""
+    if not findings:
+        if findings is not None:
+            print("HTML check (html-validate): no findings")
+        return
+    rules = collections.Counter(f.split(":", 1)[0] for f in findings)
+    print(f"HTML check (html-validate): {len(findings)} findings")
+    for rule, n in rules.most_common():
+        print(f"  {n:6d}  {rule}")
 
 
 OVERFLOW_JS = """() => {
@@ -1458,8 +1557,9 @@ const mo=new MutationObserver(show);slides.forEach(s=>mo.observe(s,{attributes:t
 
 def shots(index, folder, n, sel=None):
     """Screenshots for the visual check (all slides, or only the indices in sel). Returns a list of overflow messages."""
-    from playwright.sync_api import sync_playwright
     from PIL import Image
+    from playwright.sync_api import Error as PlaywrightError
+    from playwright.sync_api import sync_playwright
     folder.mkdir(parents=True, exist_ok=True)
     full = sel is None
     sel = list(range(n)) if full else sel
@@ -1470,7 +1570,7 @@ def shots(index, folder, n, sel=None):
     with sync_playwright() as p:
         try:
             b = p.chromium.launch(channel="msedge")
-        except Exception:
+        except PlaywrightError:
             b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1440, "height": 810})
         pg.goto(index.as_uri())
@@ -1552,6 +1652,7 @@ def main():
     index = Html(deck, base, out).write()
     print(f"Saved {index} ({len(deck['slides'])} slides)")
     hd.report(warnings)
+    lint_report(lint(index))
     if a.shots:
         n = len(deck["slides"])
         sel = None

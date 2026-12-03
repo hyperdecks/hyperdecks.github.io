@@ -1,0 +1,5 @@
+/* Layout changes for this deck only (see "css" in skills/hsg-lecture/SKILL.md) */
+
+/* the decision tables: a narrow first column for the decision number */
+[data-id=decisions-interaction] .t,
+[data-id=decisions-interaction-2] .t{--col-1:13%;--col-2:87%}

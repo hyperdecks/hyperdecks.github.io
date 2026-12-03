@@ -12,3 +12,10 @@ speaker-notes.md
 # source files of event talks (pptx with speaker notes, raw videos): the decks use the web versions
 /events/*.pptx
 /events/*.mp4
+
+# macOS Finder metadata
+.DS_Store
+
+# Python tooling
+.venv/
+.ruff_cache/

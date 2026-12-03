@@ -18,7 +18,10 @@ links.json (paths relative to its own folder; decks are named by the start of th
 A finder is a title start ("Uniform Interface#2" = the second slide with that title), "=Title" = exactly this title,
 or "~text" = a slide that contains this text; add "#n" for the n-th. Quotes and apostrophes are compared in their plain form.
 """
-import argparse, json, re, sys
+import argparse
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -167,7 +170,7 @@ def main():
             for s in d["slides"]:
                 if s["layout"] == "syllabus":
                     for it in s["items"]:
-                        if norm(it["title"]) == norm(title) and not to.split("#")[0] == n[:len(to.split("#")[0])]:
+                        if norm(it["title"]) == norm(title) and to.split("#")[0] != n[:len(to.split("#")[0])]:
                             it["href"] = to
     for num, to in plan.get("goals", {}).items():
         for n, d in decks.items():

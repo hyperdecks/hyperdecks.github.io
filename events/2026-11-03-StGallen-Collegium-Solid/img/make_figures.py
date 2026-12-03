@@ -6,8 +6,10 @@ skill, so they look the same in every browser. Text widths are measured with tha
 
   python make_figures.py
 """
-import base64, io
+import base64
+import io
 from pathlib import Path
+
 from PIL import Image, ImageFont
 
 HERE = Path(__file__).resolve().parent
@@ -191,7 +193,7 @@ def image(x, y, w, h, path, clip=None, mime="image/jpeg"):
 
 def jpeg_bytes(path, width):
     im = Image.open(path).convert("RGB")
-    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    im = im.resize((width, round(im.height * width / im.width)), Image.Resampling.LANCZOS)
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=82)
     return buf.getvalue()
@@ -339,7 +341,6 @@ def fig_copy():
     b = person(85, 210, 130) + text(85, 320, "You", 26)
     b += photo(200, 160, 70, GREEN)
     # e-mail envelope
-    ex, ey = 300, 185
     b += line(160, 215, 290, 215, GREY, 3, "k")
     b += rect(305, 180, 100, 70, "#fff", GREY, 3, 6) + path("M305 182 L355 222 L405 182", GREY, 3, None)
     b += line(420, 215, 520, 215, GREY, 3, "k")

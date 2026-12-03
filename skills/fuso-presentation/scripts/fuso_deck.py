@@ -19,7 +19,11 @@ The fields of each layout are listed in LAYOUTS below and explained in SKILL.md.
   python fuso_deck.py deck.json            # check a deck without rendering
   python fuso_deck.py --find-symbol lock   # search the Phosphor icon set
 """
-import base64, json, os, re, sys
+import base64
+import json
+import os
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,15 +37,15 @@ ON_GREEN_LINE = "#59ac78"   # white at 35% on FuSo green, as a solid colour for 
 # futuresociety.ch. A deck never shows both: no dark panel in a light deck and no light panel in a dark one.
 # "inv" is the second panel of a comparison (green), "band" the base under columns.
 # hl_bg None = the highlight is green text; otherwise it is a marker block (green is too weak as text there).
-_LIGHT = dict(fg=BLACK, body="#333333", quiet="#666666", divider="#dddddd", line=BLACK, hl_fg=GREEN, hl_bg=None,
-              panel_fg=BLACK, panel_body="#333333", panel_quiet="#666666", panel_line=None, icon="#666666",
-              inv=GREEN, inv_fg="#ffffff", inv_line="transparent", band=GREEN, band_fg="#ffffff", foot_fg=BLACK, wm="rgba(0,128,47,.18)")
-_DARK = dict(fg="#ededed", body="#dadada", quiet="#bdbdbd", divider="#2e2e2e", line="#ededed", hl_fg=GREEN_ON_DARK, hl_bg=None,
-             panel_fg="#ededed", panel_body="#dadada", panel_quiet="#bdbdbd", panel_line=None, icon="#ededed",
-             inv=GREEN, inv_fg="#ffffff", inv_line="transparent", band=GREEN, band_fg="#ffffff", foot_fg="#ededed", wm="rgba(0,128,47,.55)")
-_ON_GREEN = dict(fg="#ffffff", body="#ffffff", quiet="#ffffff", divider=ON_GREEN_LINE, line="#ffffff",
-                 hl_fg=GREEN, hl_bg="#ffffff", wm="rgba(255,255,255,.24)",
-                 inv="transparent", inv_fg="#ffffff", inv_line="#ffffff")   # on green the second panel is an outline
+_LIGHT = {"fg": BLACK, "body": "#333333", "quiet": "#666666", "divider": "#dddddd", "line": BLACK, "hl_fg": GREEN, "hl_bg": None,
+          "panel_fg": BLACK, "panel_body": "#333333", "panel_quiet": "#666666", "panel_line": None, "icon": "#666666",
+          "inv": GREEN, "inv_fg": "#ffffff", "inv_line": "transparent", "band": GREEN, "band_fg": "#ffffff", "foot_fg": BLACK, "wm": "rgba(0,128,47,.18)"}
+_DARK = {"fg": "#ededed", "body": "#dadada", "quiet": "#bdbdbd", "divider": "#2e2e2e", "line": "#ededed", "hl_fg": GREEN_ON_DARK, "hl_bg": None,
+         "panel_fg": "#ededed", "panel_body": "#dadada", "panel_quiet": "#bdbdbd", "panel_line": None, "icon": "#ededed",
+         "inv": GREEN, "inv_fg": "#ffffff", "inv_line": "transparent", "band": GREEN, "band_fg": "#ffffff", "foot_fg": "#ededed", "wm": "rgba(0,128,47,.55)"}
+_ON_GREEN = {"fg": "#ffffff", "body": "#ffffff", "quiet": "#ffffff", "divider": ON_GREEN_LINE, "line": "#ffffff",
+             "hl_fg": GREEN, "hl_bg": "#ffffff", "wm": "rgba(255,255,255,.24)",
+             "inv": "transparent", "inv_fg": "#ffffff", "inv_line": "#ffffff"}   # on green the second panel is an outline
 MODES = {
     "light": {
         "plain": dict(_LIGHT, bg="#ffffff", panel=GRAY, disc=GREEN, icon="#ffffff", foot=GRAY),
@@ -58,7 +62,7 @@ MODES = {
 }
 
 # Type scale. One unit (u) is 1% of the slide width: 9.6 pt in PowerPoint, 1vw on a 16:9 screen.
-SIZES = dict(h1=6.0, hs=3.6, h2=3.1, lead=1.35, h3=1.6, text=1.3, body=1.15, small=0.95, tiny=0.8)
+SIZES = {"h1": 6.0, "hs": 3.6, "h2": 3.1, "lead": 1.35, "h3": 1.6, "text": 1.3, "body": 1.15, "small": 0.95, "tiny": 0.8}
 
 COMMON = {"layout", "title", "highlight", "bg", "callout", "lead", "source", "notes", "time"}
 # layout: (required fields, optional fields)
@@ -123,7 +127,7 @@ def words(s):
     return ""
 
 
-NUMBER_LABEL = re.compile(r"^\s*(\d{1,2}[\s./:)\-]|[A-Za-z]\)|step\s+\d)", re.I)
+NUMBER_LABEL = re.compile(r"^\s*(\d{1,2}[\s./:)\-]|[A-Za-z]\)|step\s+\d)", re.IGNORECASE)
 
 
 def check(deck, base):
@@ -321,14 +325,15 @@ def fetch_symbol(name):
     cached = ICON_CACHE / f"{name}-fill.svg"
     if cached.exists():
         return cached.read_text()
-    import urllib.request, urllib.error
+    import urllib.error
+    import urllib.request
     url = PHOSPHOR_URL.format(name=name)
     try:
         with urllib.request.urlopen(url, timeout=20) as r:
             svg = r.read().decode()
     except urllib.error.HTTPError as e:
         sys.exit(f"Icon '{name}' not found ({e.code}). Search with: fuso_deck.py --find-symbol <word>")
-    except Exception as e:
+    except (OSError, UnicodeDecodeError) as e:     # URLError and timeouts are OSErrors
         sys.exit(f"Could not download icon '{name}' from {url} ({e}). raw.githubusercontent.com must be reachable.")
     try:
         ICON_CACHE.mkdir(parents=True, exist_ok=True)
