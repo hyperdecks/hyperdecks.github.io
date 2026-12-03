@@ -1310,6 +1310,15 @@ class Html:
         markup = re.sub(r'<[a-zA-Z][^<>]*?\sstyle="([^"]*)"[^<>]*>', tag, markup)
         return markup, "".join(f".{k}{{{v}}}\n" for k, v in rules.items())
 
+    @staticmethod
+    def break_lines(markup):
+        """Start each block element on its own line, so a diff of two renders shows the part of a slide that changed,
+        not one long line per slide. Only before block elements, where a line break shows nothing; never inside
+        <pre> (code keeps its spaces), <template> (speaker notes) or <svg>."""
+        keep = re.compile(r"(<pre\b.*?</pre>|<template\b.*?</template>|<svg\b.*?</svg>)", re.DOTALL)
+        block = re.compile(r"(?<!\n)<(?=(?:div|p|ul|ol|li|table|thead|tbody|tr|figure|nav|h[1-6]|section)\b)")
+        return "".join(part if k % 2 else block.sub("\n<", part) for k, part in enumerate(keep.split(markup)))
+
     def deck_css(self):
         """An optional CSS file of the deck ("css" in deck.json) for its own layout changes: it comes last, so it can
         change anything, and a small change for one deck needs no change to this script."""
@@ -1384,6 +1393,7 @@ class Html:
                          f'aria-label="Slide {n} of {n_all}"><div class="frame">{inner}</div>{extra}{notes}</section>\n')
 
         sections, layout = self.lift_styles(sections)
+        sections = self.break_lines(sections)
 
         def ico(paths, cls=""):
             c = f' class="{cls}"' if cls else ""
