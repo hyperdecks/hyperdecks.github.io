@@ -405,6 +405,10 @@ def check(deck, base):
                 errors.append(f"{w}: 'widths' must be a list with one positive number (a percentage) per column")
             elif len(rows) > 10:
                 warnings.append(f"{w}: {len(rows)} rows; at most 10 fit, split the table")
+            if isinstance(s.get("widths"), list) and len(s["widths"]) >= 2:
+                sel = f"[data-id={s['id']}]" if s.get("id") else "#sN"
+                warnings.append(f"{w}: 'widths' is the old way; set the widths in the deck's css instead, "
+                                f"e.g. {sel} .t{{--col-1:{s['widths'][0]}%;--col-2:{s['widths'][1]}%}}")
         if lay == "task" and s.get("url") and not str(s["url"]).startswith(("http://", "https://")):
             errors.append(f"{w}: 'url' must start with http:// or https://")
         if s.get("source_at") is not None and (s["source_at"] != "corner" or not s.get("source")):

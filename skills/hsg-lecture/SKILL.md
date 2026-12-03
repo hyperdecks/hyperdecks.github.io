@@ -40,7 +40,9 @@ One JSON file, `deck.json`. Image paths are relative to the folder of the deck.
 
 `theme` is optional: a CSS file (path relative to the deck) set on top of the template, for an event with its own look, e.g. `events/theme/legalhackathons.css`. It may use the unit `U` and link fonts with `url()`; those files are copied into `html/assets/`. A theme changes colours and fonts only, never sizes; only use one when the user asks for another look.
 
-`css` is optional: a CSS file (path relative to the deck) with layout changes for this deck only, e.g. a wider table column: `#s7 col:first-child{width:20%}` (slide N is `#sN`). It comes after everything else, so its rules win; it may use the unit `U`. A change that only one deck needs goes here, never into the scripts. The scripts change only for a new kind of content that more decks will use.
+`css` is optional: a CSS file (path relative to the deck, usually `deck.css`) with layout changes for this deck only. It comes after everything else, so its rules win; it may use the unit `U`. Select a slide by its `id`, `[data-id=decisions] .t{…}`, so the rule stays right when slides move (`#sN` is slide N and changes when a slide is added before it). What a deck's CSS can set:
+
+* Table column widths: `--col-1` to `--col-6` on `.t`, e.g. `[data-id=decisions] .t{--col-1:13%;--col-2:87%}`. Unset columns size themselves. A change that only one deck needs goes here, never into the scripts. The scripts change only for a new kind of content that more decks will use.
 
 Every slide has `layout` and `title`, and optionally:
 
@@ -64,7 +66,7 @@ A line break in a title is written as `\n`, and `**words**` in a title is set bo
 | `syllabus` | the course plan | `items` (`date`, `title`, `kind`: `lecture` default or `exercise`), `current` (number of today's session, or a list), `break_after` (number of the session before a break), `assignments` (`title`, `from`, `to`: session numbers the assignment runs over) |
 | `menu` | today's topics in a green frame | `items` (2 to 8 strings), `current` (number of the topic now starting, shown green) |
 | `text` | running text or points, with an optional picture, box or code on the right | `paragraphs`, `points`, `defs` (pairs `[term, detail]`, set as two columns), `groups` (`heading`, `points`, `paragraphs`), `tiles` (exactly 3 `{"icon", "text"}` side by side; `icon` is an emoji, or `dot` for a coloured dot), `after` (one line under the content), `aside` (see below). Needs `paragraphs`, `points`, `defs`, `groups` or `tiles`. |
-| `table` | a table with a green header row | `columns` (2 to 6 headings), `rows` (lists of cells; the first column is bold), `after` |
+| `table` | a table with a green header row | `columns` (2 to 6 headings), `rows` (lists of cells; the first column is bold; `{"cells": [...], "light": true}` sets a row in lighter type, for rows that matter less), `after`. Column widths go in the deck's `css` (`--col-1` …); the old field `widths` still works but gets a warning |
 | `code` | a program and what to look at in it | `code` (string, `\n` between lines), `paragraphs`, `points`, `style` (`outline` default, `teal`), `caption` (e.g. a link to godbolt.org) |
 | `quiz` | 2 to 5 questions for the room, in green boxes | `items` (strings), `aside` (a picture: `image`, `alt`, `caption`) |
 | `image` | one large picture | `image`, `alt`, `caption`, `shadow` (false for drawings on white) |

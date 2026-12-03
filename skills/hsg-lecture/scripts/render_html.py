@@ -162,6 +162,8 @@ table.t{width:100%;border-collapse:collapse;font-size:var(--s-mid);line-height:1
 .t tr+tr td{border-top:.15U solid #fff}
 .t td:first-child{font-weight:700;color:var(--fg)}
 .t tr.light td{color:var(--quiet)}.t tr.light td:first-child{font-weight:400;color:var(--quiet)}
+/* column widths: a deck sets them in its css, e.g. [data-id=decisions] .t{--col-1:13%;--col-2:87%}; unset means automatic */
+.t col.c1{width:var(--col-1)}.t col.c2{width:var(--col-2)}.t col.c3{width:var(--col-3)}.t col.c4{width:var(--col-4)}.t col.c5{width:var(--col-5)}.t col.c6{width:var(--col-6)}
 .t.many{font-size:var(--s-sub)}
 .t.many td{padding:.45U 1U}
 
@@ -993,7 +995,9 @@ class Html:
     def l_table(self, s):
         n = len(s["columns"])
         head = "".join(f"<th>{self.mark(c)}</th>" for c in s["columns"])
-        cols = "<colgroup>" + "".join(f'<col style="width:{w}%">' for w in s["widths"]) + "</colgroup>" if s.get("widths") else ""
+        cols = "<colgroup>" + "".join(f'<col class="c{k}">' for k in range(1, n + 1)) + "</colgroup>"
+        old = ";".join(f"--col-{k}:{w}%" for k, w in enumerate(s.get("widths", []), 1))   # the old field, as the same properties
+        old = f' style="{old}"' if old else ""
         rows = ""
         for r in s["rows"]:                            # a short row stretches its last cell; {"cells", "light"} sets a row in lighter type
             cells, light = (r["cells"], r.get("light")) if isinstance(r, dict) else (r, False)
@@ -1002,7 +1006,7 @@ class Html:
             rows += f'<tr class="light">{tds}</tr>' if light else f"<tr>{tds}</tr>"
         many = " many" if len(s["rows"]) > 7 or len(s["columns"]) > 4 else ""
         after = f'<p class="after" style="padding-left:0">{self.mark(s["after"])}</p>' if s.get("after") else ""
-        return self.main(s, f'<div class="tablewrap"><table class="t{many}">{cols}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>{after}')
+        return self.main(s, f'<div class="tablewrap"><table class="t{many}"{old}>{cols}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>{after}')
 
     def l_code(self, s):
         code = self.code(s["code"], s.get("style", "outline"), s.get("caption"))
