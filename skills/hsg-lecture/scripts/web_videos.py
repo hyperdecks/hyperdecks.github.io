@@ -8,7 +8,10 @@ Needs ffmpeg: on the PATH, or named in FFMPEG (a virtual environment with `pip i
 `python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())'`). The re-encoded file is media/<hash>.web.mp4; the original is deleted. Videos that are
 already <name>.web.mp4 are left alone.
 """
-import json, shutil, subprocess, sys
+import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))

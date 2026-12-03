@@ -7,8 +7,11 @@ get their normal layouts, every other slide becomes a 'canvas' slide (see pptx_c
 Then: write the alt text of every picture (the check lists them), run hsg_deck.py, render with --shots and compare
 with the .pdf of the lecture.
 """
-import argparse, json, re, sys
+import argparse
+import json
+import sys
 from pathlib import Path
+
 from lxml import etree
 from pptx import Presentation
 
@@ -34,7 +37,7 @@ def runs_text(p):
 
 def plain_points(slide):
     """The points of a slide that only has a title and text placeholders, else None."""
-    pts, other = [], False
+    pts = []
     for sh in slide.shapes:
         el = sh._element
         ph = el.find(".//p:nvPr/p:ph", NS)

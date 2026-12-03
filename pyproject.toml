@@ -1,0 +1,15 @@
+[project]
+name = "hyperdecks"
+version = "0.1.0"
+description = "Scripts of the slide skills and events on hyperdecks.github.io"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff==0.17.6"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py311"

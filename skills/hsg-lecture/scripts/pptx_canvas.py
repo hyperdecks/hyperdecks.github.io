@@ -18,8 +18,14 @@ Item format (see render_html.py, Html.cv_item):
   {"k":"pic", "src":"img/..", "alt":"..", "x","y","w","h", "crop":[l,t,r,b], "shadow":bool, "s":..}
   {"k":"table", "x","y","w","h", "cols":[U], "rows":[{"h":U,"cells":[{"tx":..,"fill":..}]}], "s":..}
 """
-import argparse, colorsys, hashlib, json, math, re, sys, zipfile
+import argparse
+import colorsys
+import hashlib
+import json
+import math
+import re
 from pathlib import Path
+
 from lxml import etree
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
@@ -94,7 +100,7 @@ def clr(ctx, parent):
                 lin = [c * v + (1 - v) if mn == "tint" else c * v for c in lin]
                 hh, l, s = colorsys.rgb_to_hls(*[(c * 12.92 if c <= .0031308 else 1.055 * c ** (1 / 2.4) - .055) for c in lin])
         r, g, b = colorsys.hls_to_rgb(hh, max(0, min(1, l)), s)
-        return "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255)), alpha
+        return f"#{round(r * 255):02x}{round(g * 255):02x}{round(b * 255):02x}", alpha
     return None
 
 
@@ -213,7 +219,7 @@ def text_of(ctx, el, tx, placeholder=False, default_col=None, inh=()):
                 if c:
                     run["c"] = c[0]
                 hl = rPr.find("a:hlinkClick", NS)
-                rel = getattr(ctx, "part", None) and hl is not None and ctx.part.rels.get(hl.get("{%s}id" % R))
+                rel = getattr(ctx, "part", None) and hl is not None and ctx.part.rels.get(hl.get(f"{{{R}}}id"))
                 if rel and rel.is_external:                  # a link, coloured and underlined as PowerPoint shows it
                     run["href"] = rel.target_ref
                     run["c"] = "#" + ctx.theme.get("hlink", "0563C1")   # PowerPoint ignores the run colour on a link
@@ -240,9 +246,7 @@ def text_of(ctx, el, tx, placeholder=False, default_col=None, inh=()):
         para = {"al": al, "r": runs}
         # bullets: the template marks sub-points with a dash; level 1 is plain text
         bu = None
-        if pPr is not None and pPr.find("a:buNone", NS) is not None:
-            bu = None
-        elif not any_text_p:
+        if pPr is not None and pPr.find("a:buNone", NS) is not None or not any_text_p:
             bu = None
         elif pPr is not None and pPr.find("a:buChar", NS) is not None:
             bu = pPr.find("a:buChar", NS).get("char")
@@ -305,27 +309,27 @@ def custom_path(ctx, geom, w, h):
         if not ph:
             sy = ctx.k
         d, cur = [], (0, 0)
-        def pt(e):
+        def pt(e, sx=sx, sy=sy):
             return int(e.get("x")) * sx, int(e.get("y")) * sy
         for c in path:
             n = etree.QName(c).localname
             if n == "moveTo":
-                cur = pt(c[0]); d.append("M%.3f %.3f" % cur)
+                cur = pt(c[0]); d.append("M{:.3f} {:.3f}".format(*cur))
             elif n == "lnTo":
-                cur = pt(c[0]); d.append("L%.3f %.3f" % cur)
+                cur = pt(c[0]); d.append("L{:.3f} {:.3f}".format(*cur))
             elif n == "cubicBezTo":
                 ps = [pt(e) for e in c]; cur = ps[2]
-                d.append("C" + " ".join("%.3f %.3f" % q for q in ps))
+                d.append("C" + " ".join("{:.3f} {:.3f}".format(*q) for q in ps))
             elif n == "quadBezTo":
                 ps = [pt(e) for e in c]; cur = ps[1]
-                d.append("Q" + " ".join("%.3f %.3f" % q for q in ps))
+                d.append("Q" + " ".join("{:.3f} {:.3f}".format(*q) for q in ps))
             elif n == "arcTo":
                 wr, hr = int(c.get("wR")) * sx, int(c.get("hR")) * sy
                 st, sw = int(c.get("stAng")) / 60000, int(c.get("swAng")) / 60000
                 cx, cy = cur[0] - wr * math.cos(math.radians(st)), cur[1] - hr * math.sin(math.radians(st))
                 en = math.radians(st + sw)
                 cur = (cx + wr * math.cos(en), cy + hr * math.sin(en))
-                d.append("A%.3f %.3f 0 %d %d %.3f %.3f" % (wr, hr, abs(sw) > 180, sw > 0, *cur))
+                d.append(f"A{wr:.3f} {hr:.3f} 0 {int(abs(sw) > 180)} {int(sw > 0)} {cur[0]:.3f} {cur[1]:.3f}")
             elif n == "close":
                 d.append("Z")
         paths.append({"d": " ".join(d), "fill": path.get("fill") != "none", "stroke": path.get("stroke") != "0"})
@@ -400,7 +404,7 @@ def animation_steps(slide, hu=56.25):
     if timing is None:
         return steps, exits, paras, anims
     seq = None
-    for c in timing.iter("{%s}cTn" % P):
+    for c in timing.iter(f"{{{P}}}cTn"):
         if c.get("nodeType") == "mainSeq":
             seq = c
             break
@@ -412,7 +416,7 @@ def animation_steps(slide, hu=56.25):
         cond = ctn.find("p:stCondLst/p:cond", NS)
         if cond is not None and cond.get("delay") == "indefinite":
             step += 1
-        for eff in ctn.iter("{%s}cTn" % P):
+        for eff in ctn.iter(f"{{{P}}}cTn"):
             cls = eff.get("presetClass")
             if cls is None:
                 continue
@@ -422,7 +426,7 @@ def animation_steps(slide, hu=56.25):
                 if etree.QName(up).localname == "cTn":
                     d += _delay(up)
                 up = up.getparent()
-            tgt0 = next(eff.iter("{%s}spTgt" % P), None)
+            tgt0 = next(eff.iter(f"{{{P}}}spTgt"), None)
             if tgt0 is not None and tgt0.find("p:txEl", NS) is None:
                 dg = tgt0.find("p:graphicEl/a:dgm", NS)
                 key = (int(tgt0.get("spid")), dg.get("id")) if dg is not None else int(tgt0.get("spid"))
@@ -443,7 +447,7 @@ def animation_steps(slide, hu=56.25):
                     b = next(b for b, _ in bh if etree.QName(b).localname == "animRot")
                     rec.update(k="rot", by=round(int(b.get("by", "0")) / 60000, 2))
                 elif cls == "mediacall":
-                    c = next((b.get("cmd") for b in eff.iter("{%s}cmd" % P)), "")
+                    c = next((b.get("cmd") for b in eff.iter(f"{{{P}}}cmd")), "")
                     rec.update(k="cmd", c="pause" if "pause" in c.lower() and "toggle" not in c.lower() else "toggle" if "toggle" in c.lower() else "play")
                 else:
                     warn(f"a {cls} effect (preset {eff.get('presetID')}) is not copied")
@@ -452,7 +456,7 @@ def animation_steps(slide, hu=56.25):
                     anims.setdefault(key, []).append(rec)
             if cls not in ("entr", "exit"):
                 continue
-            for tgt in eff.iter("{%s}spTgt" % P):
+            for tgt in eff.iter(f"{{{P}}}spTgt"):
                 sid = int(tgt.get("spid"))
                 rg = tgt.find("p:txEl/p:pRg", NS)
                 dgm = tgt.find("p:graphicEl/a:dgm", NS)
@@ -613,34 +617,34 @@ class Walker:
         ordinary shapes placed relative to the frame. An animation of one diagram element names it by the modelId of
         its drawn shape or of the data node the shape presents."""
         ids = el.find(".//dgm:relIds", {"dgm": DGM})
-        data = etree.fromstring(sh.part.related_part(ids.get("{%s}dm" % R)).blob)
+        data = etree.fromstring(sh.part.related_part(ids.get(f"{{{R}}}dm")).blob)
         # PowerPoint colours diagram text by the colour definition of the shape's style label, not by the fontRef the
         # saved drawing carries (which can be stale, e.g. white text on a white box)
         try:
-            colors = etree.fromstring(sh.part.related_part(ids.get("{%s}cs" % R)).blob)
-        except Exception:
+            colors = etree.fromstring(sh.part.related_part(ids.get(f"{{{R}}}cs")).blob)
+        except Exception:  # noqa: BLE001 -- a broken or missing colour part only loses the text colours
             colors = None
         txfill = {}
         if colors is not None:
-            for sl in colors.iter("{%s}styleLbl" % DGM):
-                c = sl.find("{%s}txFillClrLst" % DGM)
+            for sl in colors.iter(f"{{{DGM}}}styleLbl"):
+                c = sl.find(f"{{{DGM}}}txFillClrLst")
                 if c is not None and len(c):
                     txfill[sl.get("name")] = c[0]
-        lbl = {pt.get("modelId"): pt.find("{%s}prSet" % DGM).get("presStyleLbl")
-               for pt in data.iter("{%s}pt" % DGM) if pt.find("{%s}prSet" % DGM) is not None}
-        ext = data.find(".//{%s}dataModelExt" % DSP)
+        lbl = {pt.get("modelId"): pt.find(f"{{{DGM}}}prSet").get("presStyleLbl")
+               for pt in data.iter(f"{{{DGM}}}pt") if pt.find(f"{{{DGM}}}prSet") is not None}
+        ext = data.find(f".//{{{DSP}}}dataModelExt")
         if ext is None:
             warn("a SmartArt diagram without a saved drawing was skipped (open and save the file in PowerPoint)")
             return
         drawing = etree.fromstring(sh.part.related_part(ext.get("relId")).blob)
-        assoc = {pt.get("modelId"): pt.find("{%s}prSet" % DGM).get("presAssocID")
-                 for pt in data.iter("{%s}pt" % DGM) if pt.get("type") == "pres" and pt.find("{%s}prSet" % DGM) is not None}
+        assoc = {pt.get("modelId"): pt.find(f"{{{DGM}}}prSet").get("presAssocID")
+                 for pt in data.iter(f"{{{DGM}}}pt") if pt.get("type") == "pres" and pt.find(f"{{{DGM}}}prSet") is not None}
         k = self.ctx.k
-        for sp in drawing.iter("{%s}sp" % DSP):
+        for sp in drawing.iter(f"{{{DSP}}}sp"):
             sp = etree.fromstring(etree.tostring(sp))
             for x in sp.iter():
-                if isinstance(x.tag, str) and x.tag.startswith("{%s}" % DSP):
-                    x.tag = "{%s}%s" % (P, etree.QName(x).localname)
+                if isinstance(x.tag, str) and x.tag.startswith(f"{{{DSP}}}"):
+                    x.tag = f"{{{P}}}{etree.QName(x).localname}"
             mid = sp.get("modelId")
             fr = sp.find("p:style/a:fontRef", NS)
             if fr is not None and lbl.get(mid) in txfill:
@@ -651,7 +655,7 @@ class Walker:
             ex = self.exits.get((sid, mid), self.exits.get((sid, assoc.get(mid)), e))
             a = self.anims.get((sid, mid), self.anims.get((sid, assoc.get(mid)), an))
 
-            def place(xf):
+            def place(xf, st=st, ex=ex, a=a):
                 off, ext_ = xf.find("a:off", NS), xf.find("a:ext", NS)
                 b = {"x": round(box["x"] + int(off.get("x")) * k, 3), "y": round(box["y"] + int(off.get("y")) * k, 3),
                      "w": round(int(ext_.get("cx")) * k, 3), "h": round(int(ext_.get("cy")) * k, 3)}
@@ -691,7 +695,7 @@ class Walker:
         mtyp = "title" if title else "body" if typ in ("obj", "body", "subTitle") else typ
 
         def find(root, master):
-            for sp in root.iter("{%s}sp" % P):
+            for sp in root.iter(f"{{{P}}}sp"):
                 q = sp.find("p:nvSpPr/p:nvPr/p:ph", NS)
                 if q is None:
                     continue
@@ -730,12 +734,12 @@ class Walker:
         svg = el.find(".//a:blip//{http://schemas.microsoft.com/office/drawing/2016/SVG/main}svgBlip", NS)
         try:
             if svg is not None:                              # PowerPoint draws the SVG; the bitmap is only its fallback
-                part = sh.part.related_part(svg.get("{%s}embed" % R))
+                part = sh.part.related_part(svg.get(f"{{{R}}}embed"))
                 img = type("Svg", (), {"blob": part.blob, "ext": "svg"})()
             else:                                            # a video is a Movie in python-pptx, without .image: read its poster
-                part = sh.part.related_part(el.find("p:blipFill/a:blip", NS).get("{%s}embed" % R))
+                part = sh.part.related_part(el.find("p:blipFill/a:blip", NS).get(f"{{{R}}}embed"))
                 img = type("Img", (), {"blob": part.blob, "ext": part.partname.rsplit(".", 1)[-1]})()
-        except Exception:
+        except Exception:  # noqa: BLE001 -- any broken picture part is skipped with a warning
             if not has_video:
                 warn("a picture without image data was skipped")
                 return
@@ -773,12 +777,12 @@ class Walker:
         vf = el.find(".//a:videoFile", NS)
         if vf is None:
             return
-        rel = sh.part.rels.get(vf.get("{%s}link" % R))
+        rel = sh.part.rels.get(vf.get(f"{{{R}}}link"))
         if rel is not None and rel.is_external and rel.target_ref.startswith("http"):
             it["embed"] = rel.target_ref                     # an online video (YouTube): played in place on click
             return
         try:
-            part = sh.part.related_part(vf.get("{%s}link" % R))
+            part = sh.part.related_part(vf.get(f"{{{R}}}link"))
             vext = part.partname.rsplit(".", 1)[-1].lower()
             vname = f"{hashlib.sha1(part.blob).hexdigest()[:10]}.{vext}"
             mdir = self.imgdir.parent / "media"
@@ -786,19 +790,20 @@ class Walker:
             if not (mdir / vname).exists():
                 (mdir / vname).write_bytes(part.blob)
             it["video"] = f"media/{vname}"
-        except Exception:
+        except Exception:  # noqa: BLE001 -- any broken video part leaves the poster, with a warning
             warn("a video could not be extracted; only its poster is shown")
 
     def convert(self, blob, ext, name):
         """Try to make a PNG of formats a browser cannot show (JPEG XR .wdp, .emf) with Pillow."""
         try:
-            from PIL import Image
             import io
+
+            from PIL import Image
             im = Image.open(io.BytesIO(blob))
             out = name.rsplit(".", 1)[0] + ".png"
             im.save(self.imgdir / out)
             return out
-        except Exception:
+        except Exception:  # noqa: BLE001 -- Pillow raises many kinds of errors; the caller warns on None
             return None
 
     def table(self, sh, box):
@@ -908,7 +913,7 @@ def title_anchor(slide):
 def transition_of(slide):
     """The transition into a slide: {"k": "fade"|"morph", "dur": ms} or None. PowerPoint writes newer transitions
     (Morph, durations in ms) in an mc:Choice before an older fallback; the first p:transition is the one it plays."""
-    t = next(slide._element.iter("{%s}transition" % P), None)
+    t = next(slide._element.iter(f"{{{P}}}transition"), None)
     if t is None:
         return None
     kind = next((etree.QName(c).localname for c in t if isinstance(c.tag, str) and etree.QName(c).localname != "extLst"), None)

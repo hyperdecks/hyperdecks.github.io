@@ -19,7 +19,9 @@ The fields of each layout are listed in LAYOUTS below and explained in SKILL.md.
 
   python hsg_deck.py deck.json            # check a deck without rendering
 """
-import json, re, sys
+import json
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -344,9 +346,9 @@ def check(deck, base):
             if ba is not None and not (isinstance(ba, int) and 1 <= ba < len(items)):
                 errors.append(f"{w}: 'break_after' must be the number of an item before the break")
             for i, a in enumerate(s.get("assignments", []), 1):
-                if _keys(a, {"title", "from", "to"}, set(), f"{w}, assignment {i}", errors):
-                    if not (isinstance(a["from"], int) and isinstance(a["to"], int) and 1 <= a["from"] <= a["to"] <= len(items)):
-                        errors.append(f"{w}, assignment {i}: 'from' and 'to' are item numbers, from <= to")
+                if (_keys(a, {"title", "from", "to"}, set(), f"{w}, assignment {i}", errors)
+                        and not (isinstance(a["from"], int) and isinstance(a["to"], int) and 1 <= a["from"] <= a["to"] <= len(items))):
+                    errors.append(f"{w}, assignment {i}: 'from' and 'to' are item numbers, from <= to")
             if len(s.get("assignments", [])) > 4:
                 warnings.append(f"{w}: more than 4 assignments do not fit beside the plan")
 
@@ -462,8 +464,8 @@ def load(path):
     except (OSError, ValueError) as e:
         sys.exit(f"Could not read {path}: {e}")
     in_deck = [str(i) for i, s in enumerate(deck.get("slides", []), 1) if isinstance(s, dict) and s.get("notes")]
-    notes_warnings = [f"speaker notes in deck.json (slides {', '.join(in_deck)}) are published with the repo: "
-                      "move them to speaker-notes.md"] if in_deck else []
+    notes_warnings = [(f"speaker notes in deck.json (slides {', '.join(in_deck)}) are published with the repo: "
+                       "move them to speaker-notes.md")] if in_deck else []
     notes_warnings += load_notes(deck, path.parent / "speaker-notes.md")
     errors, warnings = check(deck, path.parent)
     warnings += notes_warnings

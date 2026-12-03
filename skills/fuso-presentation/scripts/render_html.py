@@ -11,7 +11,11 @@ slide at a time, filling the window with the content in one column; a slide tall
 within itself. Printing gives one slide per page (PDF).
 Keys: arrows or space to move, O overview, F full screen, D dark and light, N speaker notes.
 """
-import argparse, html, re, shutil, sys
+import argparse
+import html
+import re
+import shutil
+import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -920,8 +924,9 @@ OVERFLOW_JS = """() => {
 
 def shots(index, folder, n):
     """Screenshots for the visual check. Returns a list of overflow messages."""
-    from playwright.sync_api import sync_playwright
     from PIL import Image
+    from playwright.sync_api import Error as PlaywrightError
+    from playwright.sync_api import sync_playwright
     folder.mkdir(parents=True, exist_ok=True)
     for old in list(folder.glob("slide-*.png")) + list(folder.glob("phone-*.png")) + list(folder.glob("contact*.png")):  # stale shots
         old.unlink()
@@ -929,7 +934,7 @@ def shots(index, folder, n):
     with sync_playwright() as p:
         try:
             b = p.chromium.launch(channel="msedge")
-        except Exception:
+        except PlaywrightError:
             b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1440, "height": 810})
         pg.goto(index.as_uri())

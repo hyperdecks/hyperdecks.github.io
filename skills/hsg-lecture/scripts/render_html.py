@@ -14,7 +14,17 @@ slide at a time, filling the window with the content in one column; a slide tall
 within itself. Printing gives one slide per page (PDF).
 Keys: arrows or space to move, O overview, F full screen, N speaker notes (a button in the panel moves them to their own window).
 """
-import argparse, collections, hashlib, html, json, math, re, shutil, subprocess, sys, tempfile
+import argparse
+import collections
+import hashlib
+import html
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -745,8 +755,8 @@ def shape_paths(g, w, h, adj):
     if g == "cloud":
         return [_ell(w / 2, h / 2, w / 2, h / 2)]
     if g == "leftBrace":
-        return [f"M{_f(w)} 0C{_f(w * .4)} 0 {_f(w * .5)} {_f(h * .1)} {_f(w * .5)} {_f(h * .25)}V{_f(h * .4)}C{_f(w * .5)} {_f(h * .45)} {_f(w * .3)} {_f(h * .5)} 0 {_f(h * .5)}"
-                f"C{_f(w * .3)} {_f(h * .5)} {_f(w * .5)} {_f(h * .55)} {_f(w * .5)} {_f(h * .6)}V{_f(h * .75)}C{_f(w * .5)} {_f(h * .9)} {_f(w * .4)} {_f(h)} {_f(w)} {_f(h)}"]
+        return [(f"M{_f(w)} 0C{_f(w * .4)} 0 {_f(w * .5)} {_f(h * .1)} {_f(w * .5)} {_f(h * .25)}V{_f(h * .4)}C{_f(w * .5)} {_f(h * .45)} {_f(w * .3)} {_f(h * .5)} 0 {_f(h * .5)}"
+                f"C{_f(w * .3)} {_f(h * .5)} {_f(w * .5)} {_f(h * .55)} {_f(w * .5)} {_f(h * .6)}V{_f(h * .75)}C{_f(w * .5)} {_f(h * .9)} {_f(w * .4)} {_f(h)} {_f(w)} {_f(h)}")]
     if g == "mathEqual":
         th, gap = h * A("adj1", 23520), h * A("adj2", 11760)
         x0, x1 = w * (1 - .7349) / 2, w * (1 + .7349) / 2
@@ -807,7 +817,7 @@ class Html:
         return "" if url.startswith("#") else ' target="_blank" rel="noopener" title="Opens in a new tab"'
 
     def ref_chip(self, r):
-        folder, sid, tslide, tdeck = hd.resolve(r["to"], self.base)
+        _folder, _sid, tslide, tdeck = hd.resolve(r["to"], self.base)
         kind = r.get("kind", "see")
         word = {"recap": "Recap", "next": "Pointer", "see": "See also"}[kind]
         where = tdeck.get("ref_label") or plain(tdeck["title"])
@@ -821,6 +831,11 @@ class Html:
         """Escape a headline and apply its one inline mark, **bold**; a line break is written as \\n."""
         return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", esc(text)).replace("\n", "<br>")
 
+    def inline_ref(self, m):
+        """A [words](08#slide-id) link to another slide, as a link that opens in a new tab."""
+        u = self.ref_url(m.group(2))
+        return f'<a class="il" href="{u}"{self.new_tab(u)}>{m.group(1)}</a>'
+
     def mark(self, text):
         """Escape a text and apply the inline marks: **bold**, *italic*, `code`, ==marker==, x_{2}, 2^{n}, [link](url),
         [link](08#slide-id) for another slide (opens in a new tab)."""
@@ -828,7 +843,7 @@ class Html:
         codes = []
         t = re.sub(r"`([^`]+)`", lambda m: codes.append(m.group(1)) or f"\x00{len(codes) - 1}\x00", t)
         t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
-        t = hd.INLINE_REF.sub(lambda m: (lambda u: f'<a class="il" href="{u}"{self.new_tab(u)}>{m.group(1)}</a>')(self.ref_url(m.group(2))), t)
+        t = hd.INLINE_REF.sub(self.inline_ref, t)
         t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
         t = re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*", r"<em>\1</em>", t)
         t = re.sub(r"==([^=]+)==", r"<mark>\1</mark>", t)
@@ -1229,7 +1244,7 @@ class Html:
         """A slide of another deck, transcluded in Ted Nelson's sense: stored once, in its own deck, and pulled in by reference
         each time this page opens (see TRANSCLUDE in the script). What is rendered here is the fallback, shown until the
         slide arrives and kept if it cannot (a page opened from disk, a deck that is offline)."""
-        folder, sid, tslide, tdeck = hd.resolve(s["to"], self.base)
+        _folder, _sid, tslide, tdeck = hd.resolve(s["to"], self.base)
         where = tdeck.get("ref_label") or plain(tdeck["title"])
         url = self.ref_url(s["to"])
         n = tdeck["slides"].index(tslide) + 1
@@ -1262,7 +1277,7 @@ class Html:
 
     def transclusion_attrs(self, s):
         """Data attributes and the origin line of a transcluded slide."""
-        folder, sid, tslide, tdeck = hd.resolve(s["to"], self.base)
+        _folder, sid, tslide, tdeck = hd.resolve(s["to"], self.base)
         where = tdeck.get("ref_label") or plain(tdeck["title"])
         url = self.ref_url(s["to"])
         n = tdeck["slides"].index(tslide) + 1
@@ -1527,8 +1542,9 @@ const mo=new MutationObserver(show);slides.forEach(s=>mo.observe(s,{attributes:t
 
 def shots(index, folder, n, sel=None):
     """Screenshots for the visual check (all slides, or only the indices in sel). Returns a list of overflow messages."""
-    from playwright.sync_api import sync_playwright
     from PIL import Image
+    from playwright.sync_api import Error as PlaywrightError
+    from playwright.sync_api import sync_playwright
     folder.mkdir(parents=True, exist_ok=True)
     full = sel is None
     sel = list(range(n)) if full else sel
@@ -1539,7 +1555,7 @@ def shots(index, folder, n, sel=None):
     with sync_playwright() as p:
         try:
             b = p.chromium.launch(channel="msedge")
-        except Exception:
+        except PlaywrightError:
             b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1440, "height": 810})
         pg.goto(index.as_uri())

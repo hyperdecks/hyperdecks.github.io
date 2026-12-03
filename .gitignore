@@ -15,3 +15,7 @@ speaker-notes.md
 
 # macOS Finder metadata
 .DS_Store
+
+# Python tooling
+.venv/
+.ruff_cache/
