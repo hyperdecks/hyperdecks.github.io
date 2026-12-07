@@ -1,0 +1,133 @@
+{
+ "title": "Final Submissions and Presentations",
+ "lang": "en",
+ "footer": "Advanced Software and Systems Engineering | Institute of Computer Science | University of St.Gallen",
+ "slides": [
+  {
+   "layout": "title",
+   "kicker": "Advanced Software and Systems Engineering",
+   "title": "Final Submissions\nand Presentations",
+   "presenters": [
+    "Alessandro Giugno",
+    "Luka Bekavac",
+    "Simon Mayer"
+   ],
+   "meta": [
+    "University of St.Gallen",
+    "Master in Computer Science",
+    "",
+    "Advanced Software and Systems Engineering (7,856)"
+   ]
+  },
+  {
+   "layout": "text",
+   "title": "Final Submissions: Everything on Main",
+   "callout": {
+    "text": "**Deadline:** 14.12.2026, 11:59 AM CET",
+    "style": "outline"
+   },
+   "points": [
+    "Everything on main: deployable, integrated and tested. Please create a new release.",
+    "Deployable and runnable with its tests, locally and on the VMs",
+    "Interfaces with the other groups, as in your demonstrations",
+    {
+     "text": "Non-code documents in one folder `PITAS-Final` on main, with a sub-folder per exercise:",
+     "sub": [
+      "links to the final ADRs on GitHub",
+      "reports and answers to the questions of the exercises",
+      "at most one page of team reflections on your work during the semester"
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "text",
+   "title": "Final Submissions: The Change Log",
+   "paragraphs": [
+    "Add a change log that compares your project to the first hand-in after week 6, to simplify reading and grading.",
+    "No changes? Then add an empty change log that says so."
+   ],
+   "aside": {
+    "box": {
+     "heading": "Message from the first part of the course",
+     "style": "teal",
+     "text": "If you have made updates related to the concepts covered in the first part of the course, please describe exactly what was changed in the change log and refer to the tag of the release where those changes are applied. If this information is not provided, the first part of the course will be graded based on the E5 release."
+    }
+   }
+  },
+  {
+   "layout": "section",
+   "title": "Final Presentations, 14.12.2026",
+   "kicker": "Talks from 09:15, demonstrations in parallel from 10:30"
+  },
+  {
+   "layout": "text",
+   "title": "Your Talk",
+   "callout": {
+    "text": "We will provide the pptx templates for your talk.",
+    "style": "teal"
+   },
+   "points": [
+    "Your organization, its primary objectives (G1, G2) and its red line (2 min)",
+    {
+     "text": "Achievement per objective, naming the ADRs that mattered most for it (8 min)",
+     "sub": [
+      "The most important argument you could not prevail against, which cost you the red line or an objective. This may be subjective."
+     ]
+    },
+    "Looking back: what you learned from the process (2 min)"
+   ],
+   "aside": {
+    "box": {
+     "heading": "Timing",
+     "style": "outline",
+     "text": "12 minutes of talk, then 5 minutes of questions. In group order from 09:15."
+    }
+   }
+  },
+  {
+   "layout": "table",
+   "title": "Demonstrations: What We Want to See",
+   "columns": [
+    "Exercise",
+    "What we test",
+    "How"
+   ],
+   "rows": [
+    [
+     "E7 and E8",
+     "HTTP API and events between the groups",
+     "First MQTT, then WebSub, restarting your application in between (only one adapter can be loaded at a time). Side-by-side logs on the VMs; agree on it with the other teams beforehand."
+    ],
+    [
+     "E9",
+     "Data sovereignty with Solid pods and WebIDs",
+     "Shown together with E7 and E8: the data goes through the pods, the events still go through MQTT or WebSub. Add our WebID to your pods beforehand, so that we can read everything: [https://solid.interactions.ics.unisg.ch/mcs-asse/profile/card#me](https://solid.interactions.ics.unisg.ch/mcs-asse/profile/card#me)"
+    ],
+    [
+     "E10",
+     "Discovery of the robot and your celebration",
+     "Win an auction: your worker finds a robot from its Thing Description and celebrates."
+    ],
+    [
+     "E11",
+     "Your MCP servers",
+     "Our agents interact with your MCP servers: the Auction House through the PITAS Agent Profile, and your workers."
+    ]
+   ]
+  },
+  {
+   "layout": "image",
+   "title": "Performance: Two Interactions We Measure",
+   "lead": "Messages and bytes exchanged, in the flow of [Exercise 9](https://hyperdecks.github.io/asse/e09-solid/html/#/11)",
+   "image": "img/e9-flow.svg",
+   "shadow": false,
+   "alt": "Deployment diagram of Exercise 9 with Client, ClientPod, Auctioneer, EventQueue, the Auction House pods, the PITAS application with Bidder, pitas-jobs and pitas-scheduler, pitas-worker-pool, and a Worker with WorkerPod, and the numbered steps 1 to 30 between them.",
+   "caption": "Winning a bid: from 7 “push auction event” to 16 “write award”. Delivering the result: from 16 “write award” to 30 “read task result”."
+  },
+  {
+   "layout": "questions",
+   "title": "Any Questions / Comments / Doubts / Concerns?"
+  }
+ ]
+}
