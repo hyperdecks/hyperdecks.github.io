@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Gill Sans, Arial, sans-serif">
+<rect width="900" height="420" fill="#ffffff"/>
+<g stroke="#00802f" stroke-width="4" fill="none" stroke-linecap="round">
+<path d="M255 210 H335"/><path d="M325 198 L337 210 L325 222"/>
+<path d="M565 210 H645"/><path d="M635 198 L647 210 L635 222"/></g>
+<rect x="40" y="130" width="215" height="160" rx="18" fill="#e8f3ec" stroke="#00802f" stroke-width="4"/>
+<circle cx="110" cy="190" r="12" fill="#00802f"/><circle cx="185" cy="190" r="12" fill="#00802f"/>
+<rect x="95" y="230" width="105" height="12" rx="6" fill="#00802f"/>
+<text x="147" y="118" text-anchor="middle" font-size="26" fill="#00802f">Agent (LLM)</text>
+<rect x="335" y="95" width="230" height="230" rx="18" fill="#ffffff" stroke="#00802f" stroke-width="4"/>
+<circle cx="450" cy="150" r="24" fill="#00802f"/><path d="M400 235 Q450 175 500 235 Z" fill="#00802f"/>
+<text x="450" y="268" text-anchor="middle" font-size="22" fill="#000">Move the robot?</text>
+<rect x="372" y="282" width="74" height="30" rx="8" fill="#00802f"/><text x="409" y="304" text-anchor="middle" font-size="20" fill="#fff">Yes</text>
+<rect x="454" y="282" width="74" height="30" rx="8" fill="#eb6969"/><text x="491" y="304" text-anchor="middle" font-size="20" fill="#fff">No</text>
+<text x="450" y="78" text-anchor="middle" font-size="26" fill="#00802f">Human</text>
+<g stroke="#555" stroke-width="10" stroke-linecap="round" fill="none"><path d="M710 310 V270"/><path d="M710 270 L770 210"/><path d="M770 210 L830 235"/></g>
+<rect x="680" y="305" width="60" height="18" rx="4" fill="#555"/>
+<circle cx="710" cy="270" r="12" fill="#00802f"/><circle cx="770" cy="210" r="10" fill="#00802f"/>
+<path d="M830 235 l22 -14 M830 235 l22 14" stroke="#555" stroke-width="7" stroke-linecap="round"/>
+<text x="765" y="118" text-anchor="middle" font-size="26" fill="#00802f">Robot</text>
+<text x="450" y="385" text-anchor="middle" font-size="22" fill="#000">input_required: the server asks, the client decides who answers</text>
+</svg>

@@ -42,7 +42,7 @@ LAYOUTS = {
     "text":      ({"title"}, {"paragraphs", "points", "defs", "groups", "tiles", "after", "aside"}),
     "study":     ({"title", "groups"}, {"aside"}),
     "questions": ({"title"}, {"heading", "points", "after"}),
-    "table":     ({"title", "columns", "rows"}, {"after", "widths"}),
+    "table":     ({"title", "columns", "rows"}, {"after", "widths", "col_steps"}),
     "code":      ({"title", "code"}, {"paragraphs", "points", "style", "caption"}),
     "quiz":      ({"title", "items"}, {"aside"}),
     "task":      ({"title", "stamp"}, {"paragraphs", "url", "label"}),

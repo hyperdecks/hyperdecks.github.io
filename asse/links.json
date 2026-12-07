@@ -35,7 +35,7 @@
   ],
   [
    "11",
-   "Interaction with AI Agents#1",
+   "AI Agents#1",
    "start"
   ],
   [
@@ -415,11 +415,6 @@
   ],
   [
    "11",
-   "Programming on the Knowledge Level",
-   "knowledge-level"
-  ],
-  [
-   "11",
    "Model Context Protocol: Overview",
    "mcp-overview"
   ],
@@ -427,11 +422,6 @@
    "11",
    "What‘s different when we instead consider systems",
    "constrained"
-  ],
-  [
-   "11",
-   "The Hypertext Transfer Protocol (HTTP/X)",
-   "http-x"
   ],
   [
    "11",
@@ -445,7 +435,7 @@
   ],
   [
    "11",
-   "Update 2026: Stateless MCP",
+   "Update 2026: MCP (SEP-2575)",
    "mcp-stateless"
   ],
   [
@@ -485,7 +475,7 @@
   ],
   [
    "08",
-   "What Is in the Contract",
+   "The Contract Between",
    "ladder"
   ],
   [
@@ -1027,74 +1017,10 @@
   ],
   [
    "11",
-   "Programming on the Knowledge Level",
-   [
-    [
-     "10#knowledge-programming",
-     "recap"
-    ]
-   ]
-  ],
-  [
-   "11",
-   "Semantic Coupling",
-   [
-    [
-     "10#level-of-coupling",
-     "recap"
-    ]
-   ]
-  ],
-  [
-   "11",
-   "Towards Linked Open Data#1",
-   [
-    [
-     "10#ontologies",
-     "recap"
-    ]
-   ]
-  ],
-  [
-   "11",
    "Model Context Protocol: Overview",
    [
     [
      "08#mcp-bot",
-     "recap"
-    ]
-   ]
-  ],
-  [
-   "11",
-   "Noteworthy aspects",
-   [
-    [
-     "08#corba",
-     "recap"
-    ],
-    [
-     "08#crud-over-http",
-     "recap"
-    ]
-   ]
-  ],
-  [
-   "11",
-   "What‘s Next? Let‘s ask History#1",
-   [
-    [
-     "08#rpc",
-     "recap"
-    ]
-   ]
-  ],
-  [
-   "11",
-   "The Hypertext Transfer Protocol (HTTP/X)",
-   [
-    [
-     "08#http2",
      "recap"
     ]
    ]
@@ -1126,7 +1052,7 @@
   ],
   [
    "08",
-   "=What Is in the Contract Between Communicating Entities?",
+   "=The Contract Between Communicating Entities",
    [
     [
      "07a#multilevel",
@@ -1136,12 +1062,8 @@
   ],
   [
    "11",
-   "Update 2026: Stateless MCP",
+   "Update 2026: MCP (SEP-2575)",
    [
-    [
-     "07b#stateless",
-     "recap"
-    ],
     [
      "08#mcp-bot",
      "recap"
@@ -1295,12 +1217,6 @@
    "Of course not!#1",
    "Lecture 8",
    "08#idl"
-  ],
-  [
-   "11",
-   "Branding Low-power Networking for the IoT",
-   "PlugFest",
-   "07a#plugfest"
   ],
   [
    "07a",
@@ -1670,18 +1586,6 @@
   ],
   [
    "11",
-   "~https://5stardata.info/en/",
-   "https://5stardata.info/en/",
-   "https://5stardata.info/en/"
-  ],
-  [
-   "11",
-   "~https://5stardata.info/en/#2",
-   "https://5stardata.info/en/",
-   "https://5stardata.info/en/"
-  ],
-  [
-   "11",
    "~https://datatracker.ietf.org/doc/html/rfc7228",
    "https://datatracker.ietf.org/doc/html/rfc7228",
    "https://datatracker.ietf.org/doc/html/rfc7228"
@@ -1691,18 +1595,6 @@
    "~https://github.com/contiki-os/contiki/wiki/Radio-duty-cycling",
    "https://github.com/contiki-os/contiki/wiki/Radio-duty-cycling",
    "https://github.com/contiki-os/contiki/wiki/Radio-duty-cycling"
-  ],
-  [
-   "11",
-   "~www.theiphonewiki.com",
-   "www.theiphonewiki.com",
-   "https://web.archive.org/web/20260716201815/https://www.theiphonewiki.com/"
-  ],
-  [
-   "11",
-   "~https://www.electronicdesign.com/iot/engineering-essentials-iot-standards-and-frameworks",
-   "https://www.electronicdesign.com/iot/engineering-essentials-iot-standards-and-frameworks",
-   "https://www.electronicdesign.com/iot/engineering-essentials-iot-standards-and-frameworks"
   ],
   [
    "08",
@@ -1734,7 +1626,7 @@
   "Interaction Styles": "08#start",
   "Decoupling": "09#start",
   "Semantic Interoperability": "10#start",
-  "Interaction with AI Agents and with Physical Devices": "11#start"
+  "AI Agents and Constrained Devices": "11#start"
  },
  "goals": {
   "7": "07b#start",

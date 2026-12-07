@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How long does the battery last?</title>
+<style>
+:root{--green:#00802f}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,sans-serif;color:#111;padding:10px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;padding:4px 10px;border:1px solid var(--green);border-radius:6px;background:#fff;color:var(--green);cursor:pointer}
+button.on{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 14px}
+label{display:flex;flex-direction:column;font-size:12px;color:#444}
+label span{display:flex;justify-content:space-between}label b{color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--green)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.card{border:1px solid #cfd8d2;border-left:4px solid var(--green);border-radius:6px;padding:6px 10px;background:#fafdfb}
+.card small{display:block;color:#555}.card strong{font-size:20px;color:var(--green)}
+#note{font-size:12px;color:#555;margin-top:8px}
+</style></head><body>
+<div class="bar" id="presets"></div>
+<div class="grid" id="in"></div>
+<div class="out" id="out"></div>
+<p id="note">Illustrative values for a BLE-class sensor, not measurements: check the datasheet of your device. Cell: Panasonic CR2032, 3 V, 225 mAh nominal at 0.2 mA. Pulses, temperature, and self-discharge shorten real lifetimes, so read the result as an upper bound.</p>
+<script>
+const P={
+ "Report every 10 minutes":{sleep:2,awake:8,ms:6,perHour:6},
+ "Report every minute":{sleep:2,awake:8,ms:6,perHour:60},
+ "Report every second":{sleep:2,awake:8,ms:6,perHour:3600},
+ "Radio always listening":{sleep:2,awake:8,ms:3600000,perHour:1}};
+const F=[['cap','Battery capacity (mAh)',225,10,1000,5],['v','Battery voltage (V)',3,1.5,5,.1],['sleep','Sleep current (µA)',2,.5,100,.5],['awake','Awake current (mA)',8,1,50,.5],['ms','Awake time per event (ms)',6,1,60000,1],['perHour','Events per hour',60,1,3600,1]];
+const $=id=>document.getElementById(id);let cur={};
+for(const[k,l,v,mn,mx,st]of F){const lab=document.createElement('label');lab.innerHTML=`<span>${l}<b id="v_${k}"></b></span><input id="i_${k}" type="range" min="${mn}" max="${mx}" step="${st}" value="${v}">`;$('in').append(lab);cur[k]=v;
+ lab.querySelector('input').oninput=e=>{cur[k]=+e.target.value;calc()}}
+for(const n of Object.keys(P)){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{Object.assign(cur,P[n]);for(const[k]of F)$('i_'+k).value=cur[k];for(const x of $('presets').children)x.className=x===b?'on':'';calc()};$('presets').append(b)}
+const fmt=(x,d=1)=>x>=100?Math.round(x).toLocaleString('en'):x.toFixed(d);
+function life(h){const d=h/24;return d>=730?fmt(d/365,1)+' years':d>=2?fmt(d,0)+' days':fmt(h,1)+' hours'}
+function calc(){for(const[k]of F)$('v_'+k).textContent=' '+(k==='ms'&&cur.ms>=1000?fmt(cur.ms/1000,0)+' s':fmt(cur[k],k==='v'?1:0));
+ const duty=Math.min(1,cur.ms*cur.perHour/3.6e6),avg=cur.sleep*(1-duty)+cur.awake*1000*duty;
+ const hours=cur.cap*1000/avg,pW=avg*cur.v,evJ=cur.awake*cur.v*Math.min(cur.ms,3.6e6/Math.max(cur.perHour,1))/1000;
+ const promptH=0.24/(pW/1e6);
+ $('out').innerHTML=[['Duty cycle',(duty*100<0.1?(duty*100).toFixed(3):(duty*100).toFixed(1))+' %','share of time with the radio on'],['Average current',fmt(avg)+' µA','sleep plus awake, weighted'],['Battery lifetime',life(hours),'upper bound'],['Energy per event',cur.ms>=1000?'–':fmt(evJ*1000,0)+' µJ','awake current × voltage × time'],['One chat prompt (0.24 Wh)','= '+life(promptH),'of this device, at its average power']].map(([a,b,c])=>`<div class="card"><small>${a}</small><strong>${b}</strong><small>${c}</small></div>`).join('')}
+$('presets').children[1].click();
+</script></body></html>

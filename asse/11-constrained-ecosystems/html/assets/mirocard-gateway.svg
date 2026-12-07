@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Gill Sans, Arial, sans-serif">
+<rect width="1200" height="520" fill="#fff"/>
+<defs><marker id="a" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11 Z" fill="#00802f"/></marker></defs>
+<!-- miroCard -->
+<g><rect x="40" y="150" width="190" height="270" rx="14" fill="#1d2f3a" stroke="#00802f" stroke-width="5"/>
+<g fill="#2f5b73"><rect x="62" y="172" width="22" height="226"/><rect x="92" y="172" width="22" height="226"/><rect x="122" y="172" width="22" height="226"/><rect x="152" y="172" width="22" height="226"/><rect x="182" y="172" width="22" height="226"/></g>
+<text x="135" y="125" text-anchor="middle" font-size="34" fill="#00802f" font-weight="bold">miroCard</text>
+<text x="135" y="460" text-anchor="middle" font-size="24" fill="#000">no battery, a tiny</text><text x="135" y="490" text-anchor="middle" font-size="24" fill="#000">neural network</text></g>
+<!-- link 1 -->
+<path d="M240 285 H405" stroke="#00802f" stroke-width="6" fill="none" marker-end="url(#a)"/>
+<text x="322" y="250" text-anchor="middle" font-size="24" fill="#000">BLE, 6LoWPAN</text>
+<text x="322" y="335" text-anchor="middle" font-size="24" fill="#000">small values</text>
+<text x="322" y="365" text-anchor="middle" font-size="24" fill="#000">in bytes</text>
+<!-- Raspberry Pi gateway -->
+<g><rect x="415" y="170" width="330" height="230" rx="14" fill="#1f8a4c" stroke="#0b4f27" stroke-width="5"/>
+<rect x="445" y="200" width="70" height="70" rx="6" fill="#222"/><rect x="535" y="205" width="50" height="50" rx="6" fill="#444"/>
+<g fill="#cfcfcf" stroke="#777" stroke-width="2"><rect x="690" y="195" width="45" height="50"/><rect x="690" y="255" width="45" height="50"/><rect x="690" y="315" width="45" height="50"/></g>
+<g fill="#d8b84a"><rect x="445" y="378" width="150" height="14"/></g>
+<text x="580" y="125" text-anchor="middle" font-size="34" fill="#00802f" font-weight="bold">Raspberry Pi gateway</text>
+<text x="580" y="300" text-anchor="middle" font-size="25" fill="#fff" font-weight="bold">Thing Description</text>
+<text x="580" y="332" text-anchor="middle" font-size="25" fill="#fff" font-weight="bold">MCP server</text>
+<text x="580" y="460" text-anchor="middle" font-size="24" fill="#000">tool names and descriptions</text><text x="580" y="490" text-anchor="middle" font-size="24" fill="#000">in natural language</text></g>
+<!-- link 2 -->
+<path d="M755 285 H920" stroke="#00802f" stroke-width="6" fill="none" marker-end="url(#a)"/>
+<text x="838" y="250" text-anchor="middle" font-size="24" fill="#000">MCP</text>
+<text x="838" y="335" text-anchor="middle" font-size="24" fill="#000">over HTTP</text>
+<!-- agent -->
+<g><rect x="930" y="170" width="230" height="230" rx="20" fill="#e8f3ec" stroke="#00802f" stroke-width="5"/>
+<circle cx="1000" cy="250" r="16" fill="#00802f"/><circle cx="1090" cy="250" r="16" fill="#00802f"/><rect x="990" y="310" width="110" height="14" rx="7" fill="#00802f"/>
+<text x="1045" y="125" text-anchor="middle" font-size="34" fill="#00802f" font-weight="bold">LLM agent</text>
+<text x="1045" y="460" text-anchor="middle" font-size="24" fill="#000">reads the descriptions</text><text x="1045" y="490" text-anchor="middle" font-size="24" fill="#000">and decides</text></g>
+<text x="322" y="70" text-anchor="middle" font-size="26" fill="#555">constrained protocol</text>
+<text x="838" y="70" text-anchor="middle" font-size="26" fill="#555">language</text>
+<path d="M60 90 H600" stroke="#bbb" stroke-width="3"/><path d="M600 90 H1160" stroke="#00802f" stroke-width="3"/>
+</svg>

@@ -279,7 +279,7 @@ h1{font-size:var(--s-h1);font-weight:300;line-height:1.08;letter-spacing:-.01em;
 /* a transcluded slide: the origin line is a reference chip (.refs), the slide is the original's, drawn with this deck's footer and number */
 .tfall{margin-top:4U;font-size:var(--s-body)}
 .cv .it{position:absolute}
-.cv .off{visibility:hidden}
+.cv .off,.tablewrap .off{visibility:hidden}
 .cv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cv .tx{position:absolute;inset:0;display:flex;flex-direction:column;color:var(--fg);line-height:1.2;font-weight:400}
 .cv .tx.m{justify-content:center}.cv .tx.b{justify-content:flex-end}
@@ -416,7 +416,7 @@ body.show-notes .notes-view{display:block}
   a.ref{height:auto;min-height:30px;padding:6px 12px;white-space:normal;line-height:1.2;border-radius:16px}
   .l-embed .embed{position:static;display:block;width:100vw;height:56.25vw;margin:30px -20px 0;transform:none}
   .cv{position:relative;inset:auto;width:100vw;height:56.25vw;margin:30px -20px 0;--u:1vw;overflow:hidden}
-  .slide.active .cv .off{visibility:visible}
+  .slide.active .cv .off,.slide.active .tablewrap .off{visibility:visible}
   .pill{width:100%;height:100%;padding:3px 10px 0;border-radius:0;border:0;box-shadow:none;justify-content:space-between}
   .pill .sep{display:none}
   .tools button,.tools a.tbtn{flex-direction:column;gap:3px;height:48px;min-width:56px;padding:0 6px;border-radius:10px;font-size:10.5px}
@@ -432,7 +432,7 @@ body.show-notes .notes-view{display:block}
   .slide{position:relative;left:auto;top:auto;transform:none;visibility:visible;height:7.5in;width:100%;break-after:page}
   .controls,.overview,.notes-view{display:none!important}
   a.ref{border-color:#00802F}
-  .cv .off{visibility:visible}
+  .cv .off,.tablewrap .off{visibility:visible}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 """
@@ -450,7 +450,7 @@ const A=e=>e._an||(e._an=JSON.parse(e.dataset.an||'[]'));
 const pose=(e,upto)=>{let t=[0,0],r=0;for(const f of A(e))if(f.s<=upto){if(f.k==='path')t=f.pts[f.pts.length-1];if(f.k==='rot')r+=f.by}return[t,r]};
 const tr=t=>`calc(var(--u)*${t[0]}) calc(var(--u)*${t[1]})`;
 function show(play){play=play&&stepping();
- slides[cur].querySelectorAll('.it[data-s],.it[data-e],.it[data-an],.tx p[data-s]').forEach(e=>{const a=+e.dataset.s||0,x=e.dataset.e?+e.dataset.e:1e9;
+ slides[cur].querySelectorAll('.it[data-s],.it[data-e],.it[data-an],.tx p[data-s],.tablewrap [data-s]').forEach(e=>{const a=+e.dataset.s||0,x=e.dataset.e?+e.dataset.e:1e9;
   e.getAnimations().forEach(n=>n.cancel());
   const now=play?A(e).filter(f=>f.s===step):[];
   e.classList.toggle('off',!(step>=a&&step<x)&&!now.some(f=>f.k==='out'));
@@ -974,12 +974,15 @@ class Html:
 
     def l_table(self, s):
         n = len(s["columns"])
-        head = "".join(f"<th>{self.mark(c)}</th>" for c in s["columns"])
+        cs = s.get("col_steps")              # col_steps: true = the columns after the first appear one per click;
+        nrows = len(s["rows"])               # "cells" = the head stays, the cells after the first column appear one per click, column by column
+        stp = lambda i, k=0: (f' data-s="{i}"' if cs is True and i > 0 else f' data-s="{(i - 1) * nrows + k + 1}"' if cs == "cells" and i > 0 else "")
+        head = "".join(f"<th{stp(i) if cs is True else ''}>{self.mark(c)}</th>" for i, c in enumerate(s["columns"]))
         cols = "<colgroup>" + "".join(f'<col style="width:{w}%">' for w in s["widths"]) + "</colgroup>" if s.get("widths") else ""
         rows = ""
-        for r in s["rows"]:                            # a short row stretches its last cell; {"cells", "light"} sets a row in lighter type
+        for k, r in enumerate(s["rows"]):              # a short row stretches its last cell; {"cells", "light"} sets a row in lighter type
             cells, light = (r["cells"], r.get("light")) if isinstance(r, dict) else (r, False)
-            tds = "".join(f"<td{f' colspan={n - len(cells) + 1}' if i == len(cells) - 1 and len(cells) < n else ''}>{self.mark(c)}</td>"
+            tds = "".join(f"<td{stp(i, k)}{f' colspan={n - len(cells) + 1}' if i == len(cells) - 1 and len(cells) < n else ''}>{self.mark(c)}</td>"
                           for i, c in enumerate(cells))
             rows += f'<tr class="light">{tds}</tr>' if light else f"<tr>{tds}</tr>"
         many = " many" if len(s["rows"]) > 7 or len(s["columns"]) > 4 else ""
@@ -1321,7 +1324,7 @@ class Html:
             bare += " airy" if s.get("airy") else ""
             steps = max([i.get("s", 0) for i in s.get("items", [])] + [p.get("s", 0) for i in s.get("items", [])
                         for p in (i.get("tx") or {}).get("p", [])] + [a["s"] for i in s.get("items", []) for a in i.get("an", [])]
-                        + [0]) if lay == "canvas" else 0
+                        + [0]) if lay == "canvas" else (((len(s["columns"]) - 1) * len(s["rows"]) if s.get("col_steps") == "cells" else len(s["columns"]) - 1 if s.get("col_steps") else 0) if lay == "table" else 0)
             ds = (f' data-steps="{steps}"' if steps else "") + (f' data-id="{esc(s["id"])}"' if s.get("id") else "")
             ds += f" data-tr='{esc(json.dumps(s['transition']))}'" if s.get("transition") else ""
             if lay == "transclude":

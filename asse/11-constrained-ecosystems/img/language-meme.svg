@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 560" font-family="Impact, 'Arial Black', Arial, sans-serif">
+<rect width="700" height="560" fill="#cfe8d8"/>
+<g stroke="#5a4630" stroke-width="10" stroke-linecap="round"><path d="M250 150 V520"/><path d="M450 150 V520"/>
+<path d="M250 200 H450"/><path d="M250 270 H450"/><path d="M250 340 H450"/><path d="M250 410 H450"/><path d="M250 480 H450"/></g>
+<g font-size="24" fill="#222" text-anchor="start" font-family="Arial, sans-serif" font-weight="bold">
+<text x="470" y="466">bits</text><text x="470" y="396">schemas</text><text x="470" y="326">types</text><text x="470" y="256">meanings</text><text x="470" y="186">language</text></g>
+<g stroke="#000" stroke-width="7" stroke-linecap="round" fill="none"><circle cx="350" cy="110" r="22" fill="#f5d6a8"/><path d="M350 132 V185"/><path d="M350 150 L305 125"/><path d="M350 150 L395 125"/></g>
+<circle cx="341" cy="105" r="3" fill="#000"/><circle cx="359" cy="105" r="3" fill="#000"/><path d="M340 117 Q350 126 360 117" stroke="#000" stroke-width="3" fill="none"/>
+<g font-size="46" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke" stroke-linejoin="round">
+<text x="350" y="52">BITS. SCHEMAS. TYPES.</text><text x="350" y="540">LANGUAGE IS ALL YOU NEED</text></g>
+</svg>
