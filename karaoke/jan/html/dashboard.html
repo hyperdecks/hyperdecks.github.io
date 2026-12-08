@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>WISER GHG Assessment</title>
+<style>
+@font-face{font-family:G;src:url(assets/GilliusADFNo2-Regular.otf)}
+@font-face{font-family:G;font-weight:700;src:url(assets/GilliusADFNo2-Bold.otf)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Gill Sans Nova","Gill Sans MT Pro",G,"Gill Sans",sans-serif;color:#222;background:#f4f7f5;font-size:12px}
+body{display:grid;grid-template-columns:1fr 300px;grid-template-rows:auto 1fr;height:100vh;overflow:hidden}
+header{grid-column:1/3;display:flex;align-items:center;gap:14px;background:#00802F;color:#fff;padding:5px 12px}
+header b{font-size:17px;letter-spacing:.02em}
+header .st{margin-left:auto;display:flex;gap:10px;align-items:center}
+header select{font:inherit;font-size:12px;border:0;border-radius:3px;padding:2px 4px}
+.dot{width:9px;height:9px;border-radius:50%;background:#7CFF9E;box-shadow:0 0 6px #7CFF9E;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+#levers{overflow-y:auto;padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 10px;align-content:start}
+.lv{background:#fff;border:1px solid #d6e3da;border-radius:4px;padding:3px 6px 2px;transition:background .4s}
+.lv.hot{background:#fde4d4}
+.lv label{display:flex;justify-content:space-between;font-size:11px;white-space:nowrap;overflow:hidden}
+.lv label span:first-child{overflow:hidden;text-overflow:ellipsis}
+.lv label span:last-child{font-weight:700;color:#00802F;padding-left:4px}
+input[type=range]{width:100%;accent-color:#00802F;margin:1px 0;height:14px}
+.lv.tg{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.sw{appearance:none;width:30px;height:16px;border-radius:8px;background:#ccc;position:relative;cursor:pointer;margin:2px 0;transition:.2s}
+.sw:checked{background:#00802F}.sw:before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}.sw:checked:before{left:16px}
+aside{border-left:1px solid #d6e3da;background:#fff;padding:8px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.big{font-size:40px;font-weight:700;color:#EB6969;line-height:1;font-variant-numeric:tabular-nums}
+.unit{font-size:13px;color:#666}
+.gauge{height:12px;background:linear-gradient(90deg,#00802F,#FFC000,#EB6969);border-radius:6px;position:relative}
+.gauge i{position:absolute;top:-4px;width:4px;height:20px;background:#222;border-radius:2px;transition:left .3s}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;border-bottom:1px solid #ccc}
+.bars div{flex:1;background:#73A5AF;transition:height .35s cubic-bezier(.5,1.8,.5,1)}
+.bars div:nth-child(odd){background:#7C4DFF}
+canvas{width:100%;height:80px}
+.log{font-family:Consolas,monospace;font-size:10px;color:#00802F;height:70px;overflow:hidden;background:#0d1310;padding:4px;border-radius:3px}
+.ttl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#888}
+</style></head><body>
+<header><b>WISER</b><span>GHG Assessment</span>
+ <div class="st"><span class="dot"></span><span>live</span>
+  <select id="std"><option>ISO</option><option>European Commission</option><option>World Business Council for Sustainable Development</option><option>World Resources Institute</option></select>
+  <select id="interp"><option>followed</option><option>interpreted differently</option></select></div></header>
+<main id="levers"></main>
+<aside>
+ <div><div class="ttl">GHG emissions</div><span class="big" id="tot">0</span> <span class="unit">t CO₂e</span></div>
+ <div class="gauge"><i id="g"></i></div>
+ <div class="ttl">by Known Concept</div><div class="bars" id="bars"></div>
+ <div class="ttl">over time</div><canvas id="cv" width="560" height="160"></canvas>
+ <div class="log" id="log"></div>
+</aside>
+<script>
+const L=["Gaze duration (ms)","300ms fixations","Screwdrivers","Welding robots","Packaging machines","Solid pods","Containers per pod",
+"N3 rules","EYE reasoner runs","Koreografeye","JaCaMo agents","WebhookChannels","WoT Thing Descriptions","HoloLens 2","Notifications",
+"Nudges","Neglected notifications","Task switches","Interruptions","Breaks","Authors","Pages","ChatGPT version","PDF files","Annotations",
+"Known Concepts","RDFa strings","Ontologies","Bridge ontologies","Assessment standards","Interpretations","Environmental scientists",
+"Supply chain","ERP systems","SMPC parties","Life Cycle Assessments","Urban mine","Metal wheel of recycling","Copper","Critical raw materials",
+"SPARQL queries","LLM","ROBOT","Product","Component","Material","Element","Innosuisse","Honolulu","Employees","Abilities","Work calendar",
+"Possible actions","Desire: Maintenance","Belief: Screwdriver","Agents","Machinery fleet","Sensors","Actuators","Tools","Equipment",
+"Recovery routes","End-of-life products","Waste streams","Recyclers","Decarbonization goals","Companies","Data providers",
+"Access control lists","Linked Data","Knowledge Graph","Dashboard"];
+const T=["Private gazes","Public gazes","Opportunistic","Privacy-preserving","Happy path","Copy editing"];
+const box=document.getElementById('levers'),inputs=[],log=document.getElementById('log');
+L.forEach((n,i)=>{const d=document.createElement('div');d.className='lv';const max=[100,1000,10000,7][i%4],v=Math.round(Math.random()*max);
+ d.innerHTML=`<label><span title="${n}">${n}</span><span>${v}</span></label><input type=range min=0 max=${max} value=${v}>`;
+ box.append(d);const r=d.querySelector('input');r.w=(Math.random()*2-.7)*(1+i%5);inputs.push(r);
+ r.oninput=()=>{d.querySelector('label span:last-child').textContent=r.value;nudge(i);upd(n)}});
+T.forEach(n=>{const d=document.createElement('div');d.className='lv tg';d.innerHTML=`<span>${n}</span><input type=checkbox class=sw ${Math.random()>.5?'checked':''}>`;
+ box.append(d);d.querySelector('input').onchange=()=>{inputs.forEach(r=>r.w*=-1);upd(n)}});
+// every lever is connected to three others: moving one moves them too
+function nudge(i){for(let k=1;k<=3;k++){const j=(i*7+k*13)%inputs.length,r=inputs[j];
+ r.value=+r.value+Math.round((Math.random()-.5)*r.max*.15);r.previousElementSibling.lastElementChild.textContent=r.value;
+ const p=r.parentElement;p.classList.add('hot');setTimeout(()=>p.classList.remove('hot'),500)}}
+const bars=document.getElementById('bars');for(let i=0;i<14;i++)bars.append(document.createElement('div'));
+const hist=[],cv=document.getElementById('cv').getContext('2d');let shown=0,target=0;
+function upd(who){const s=document.getElementById('std').selectedIndex,ip=document.getElementById('interp').selectedIndex;
+ target=Math.abs(inputs.reduce((a,r,i)=>a+r.value/r.max*r.w*(1+((i+s)%4)*.3),0)*1234.5*(ip?Math.random()*3:1));
+ [...bars.children].forEach(b=>b.style.height=(5+Math.random()*95)+'%');
+ document.getElementById('g').style.left=Math.min(98,target/900)+'%';
+ if(who){log.innerHTML=`> ${who}: reasoning ...<br>`+log.innerHTML}}
+['std','interp'].forEach(id=>document.getElementById(id).onchange=e=>upd(e.target.value));
+function frame(){shown+=(target-shown)*.12;document.getElementById('tot').textContent=shown.toFixed(1);
+ hist.push(shown);if(hist.length>140)hist.shift();const m=Math.max(...hist,1);cv.clearRect(0,0,560,160);cv.beginPath();
+ hist.forEach((v,i)=>cv.lineTo(i*4,155-v/m*145));cv.strokeStyle='#00802F';cv.lineWidth=3;cv.stroke();requestAnimationFrame(frame)}
+upd();frame();
+// opportunistic nudging: now and then a lever moves by itself
+setInterval(()=>{const i=Math.floor(Math.random()*inputs.length),r=inputs[i];r.value=Math.round(Math.random()*r.max);
+ r.previousElementSibling.lastElementChild.textContent=r.value;upd(L[i])},2200);
+</script></body></html>

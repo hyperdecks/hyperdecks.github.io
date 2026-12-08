@@ -1,0 +1,1083 @@
+{
+ "title": "Gaze as a Proxy for Intent",
+ "lang": "en",
+ "slides": [
+  {
+   "layout": "title",
+   "title": "Gaze as a Proxy for Intent",
+   "subtitle": "To Adrian, Luka and Lukas for accompany me on this journey.",
+   "presenters": [
+    "Jan Grau"
+   ],
+   "affiliation": [
+    "University of St. Gallen",
+    "St.Gallen, Switzerland"
+   ],
+   "style": "slanted",
+   "picture": {
+    "image": "img/screwdriver-notification.jpg",
+    "alt": "Workbench with a red screwdriver; a drawn pair of eyes looks at it, and a speech bubble from the screwdriver says: You're on your way to the welding robot. I'm needed there as well!"
+   }
+  },
+  {
+   "layout": "canvas",
+   "title": "",
+   "transition": {
+    "k": "fade",
+    "dur": 1000
+   },
+   "source": "Grau, Mayer, Strecker, Garcia, Bektaş: Gaze-based Opportunistic Privacy-preserving Human-Agent Collaboration. CHI EA '24",
+   "items": [
+    {
+     "k": "shape",
+     "g": "rect",
+     "x": 7.4,
+     "y": 3.5,
+     "w": 85,
+     "h": 6,
+     "tx": {
+      "p": [
+       {
+        "al": "l",
+        "r": [
+         {
+          "t": "This should explain everything easily.",
+          "sz": 3.2
+         }
+        ]
+       }
+      ],
+      "a": "t",
+      "i": [
+       0.4,
+       0.2,
+       0.4,
+       0.2
+      ]
+     },
+     "an": [
+      {
+       "k": "in",
+       "fx": "fade",
+       "s": 0,
+       "d": 1600,
+       "dur": 400
+      },
+      {
+       "k": "path",
+       "s": 0,
+       "d": 1600,
+       "dur": 900,
+       "pts": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         1.7999999999999998
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         -0.6
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "k": "pic",
+     "src": "img/everything.png",
+     "alt": "The architecture diagram with steps 0 to 7, surrounded by many more purple pods and containers (Empa Pod, Supplier Pod, SAKE Pod, LCA Pod, Secure Multi-Party Computation, ERP System, Life Cycle Assessment, Known Concepts, AtomicData, PDF.js, WebhookChannel, EYE Reasoner, Gazeformer, Metal Wheel of Recycling, ROBOT, SPARQL, Urban Mine, RDFa in PDF), notes, yellow step numbers such as 3b, 4½, 7b, -1 and 13, red screwdrivers, and dozens of crossing solid and dashed arrows",
+     "x": 10,
+     "y": 10.5,
+     "w": 80,
+     "h": 40,
+     "shadow": false,
+     "an": [
+      {
+       "k": "path",
+       "s": 0,
+       "d": 0,
+       "dur": 1600,
+       "pts": [
+        [
+         0,
+         60
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         -3.5999999999999996
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         1.2
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 0,
+       "d": 0,
+       "dur": 1600,
+       "by": 360
+      },
+      {
+       "k": "path",
+       "s": 1,
+       "d": 0,
+       "dur": 500,
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         1.5,
+         0
+        ],
+        [
+         -1.5,
+         0
+        ],
+        [
+         1.5,
+         0
+        ],
+        [
+         -1.5,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 1,
+       "d": 500,
+       "dur": 1500,
+       "by": 720
+      }
+     ]
+    },
+    {
+     "k": "pic",
+     "src": "img/screwdriver.png",
+     "alt": "A red screwdriver",
+     "x": 0,
+     "y": 50,
+     "w": 12,
+     "h": 4.4,
+     "shadow": false,
+     "an": [
+      {
+       "k": "path",
+       "s": 0,
+       "d": 0,
+       "dur": 2400,
+       "pts": [
+        [
+         -30,
+         0
+        ],
+        [
+         20,
+         -6
+        ],
+        [
+         45,
+         4
+        ],
+        [
+         70,
+         -8
+        ],
+        [
+         96,
+         0
+        ],
+        [
+         -30,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 0,
+       "d": 0,
+       "dur": 2400,
+       "by": 720
+      },
+      {
+       "k": "path",
+       "s": 1,
+       "d": 0,
+       "dur": 2400,
+       "pts": [
+        [
+         -30,
+         0
+        ],
+        [
+         20,
+         -6
+        ],
+        [
+         45,
+         4
+        ],
+        [
+         70,
+         -8
+        ],
+        [
+         96,
+         0
+        ],
+        [
+         -30,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 1,
+       "d": 0,
+       "dur": 2400,
+       "by": 720
+      }
+     ]
+    },
+    {
+     "k": "shape",
+     "g": "rect",
+     "x": 8,
+     "y": 12,
+     "w": 84,
+     "h": 34,
+     "fill": "#E00000",
+     "tx": {
+      "p": [
+       {
+        "al": "c",
+        "r": [
+         {
+          "t": "we did something very different",
+          "sz": 5.5,
+          "c": "#FFFFFF",
+          "b": true
+         }
+        ]
+       }
+      ],
+      "a": "m",
+      "i": [
+       0.4,
+       0.2,
+       0.4,
+       0.2
+      ]
+     },
+     "s": 2,
+     "an": [
+      {
+       "k": "in",
+       "fx": "fade",
+       "s": 2,
+       "d": 0,
+       "dur": 150
+      },
+      {
+       "k": "path",
+       "s": 2,
+       "d": 0,
+       "dur": 1100,
+       "pts": [
+        [
+         0,
+         -70
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         4.2
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         -1.4000000000000001
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 2,
+       "d": 0,
+       "dur": 1100,
+       "by": 720
+      },
+      {
+       "k": "path",
+       "s": 2,
+       "d": 1150,
+       "dur": 500,
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         1.5,
+         0
+        ],
+        [
+         -1.5,
+         0
+        ],
+        [
+         1.5,
+         0
+        ],
+        [
+         -1.5,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "web",
+   "title": "Let me show you a simple demo",
+   "url": "https://dashboard.invalid/",
+   "transition": {
+    "k": "fade",
+    "dur": 600
+   },
+   "source": "Grau, Garcia, Mayer: SAKE: A Semantic Authoring and Annotation Tool for Knowledge Extraction. SEMANTiCS 2024"
+  },
+  {
+   "layout": "canvas",
+   "title": "",
+   "transition": {
+    "k": "morph",
+    "dur": 1400
+   },
+   "source": "Grau, Mayer, Strecker, Garcia, Bektaş: Gaze-based Opportunistic Privacy-preserving Human-Agent Collaboration. CHI EA '24",
+   "items": [
+    {
+     "k": "shape",
+     "g": "rect",
+     "x": 40,
+     "y": 3,
+     "w": 56,
+     "h": 6,
+     "tx": {
+      "p": [
+       {
+        "al": "r",
+        "r": [
+         {
+          "t": "\"... drug consumption habits,",
+          "sz": 3.4
+         }
+        ]
+       }
+      ],
+      "a": "t",
+      "i": [
+       0.4,
+       0.2,
+       0.4,
+       0.2
+      ]
+     },
+     "an": [
+      {
+       "k": "in",
+       "fx": "fade",
+       "s": 0,
+       "d": 0,
+       "dur": 200
+      },
+      {
+       "k": "path",
+       "s": 0,
+       "d": 0,
+       "dur": 900,
+       "pts": [
+        [
+         60,
+         -20
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         -3.5999999999999996,
+         1.2
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1.2,
+         -0.4
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 0,
+       "d": 0,
+       "dur": 900,
+       "by": 0
+      }
+     ]
+    },
+    {
+     "k": "shape",
+     "g": "rect",
+     "x": 40,
+     "y": 9,
+     "w": 56,
+     "h": 6,
+     "tx": {
+      "p": [
+       {
+        "al": "r",
+        "r": [
+         {
+          "t": "emotional state,",
+          "sz": 3.4
+         }
+        ]
+       }
+      ],
+      "a": "t",
+      "i": [
+       0.4,
+       0.2,
+       0.4,
+       0.2
+      ]
+     },
+     "an": [
+      {
+       "k": "in",
+       "fx": "fade",
+       "s": 0,
+       "d": 350,
+       "dur": 200
+      },
+      {
+       "k": "path",
+       "s": 0,
+       "d": 350,
+       "dur": 900,
+       "pts": [
+        [
+         -80,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         4.8,
+         0.0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         -1.6,
+         0.0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 0,
+       "d": 350,
+       "dur": 900,
+       "by": 360
+      }
+     ]
+    },
+    {
+     "k": "shape",
+     "g": "rect",
+     "x": 40,
+     "y": 15,
+     "w": 56,
+     "h": 6,
+     "tx": {
+      "p": [
+       {
+        "al": "r",
+        "r": [
+         {
+          "t": "skills and abilities,",
+          "sz": 3.4
+         }
+        ]
+       }
+      ],
+      "a": "t",
+      "i": [
+       0.4,
+       0.2,
+       0.4,
+       0.2
+      ]
+     },
+     "an": [
+      {
+       "k": "in",
+       "fx": "fade",
+       "s": 0,
+       "d": 700,
+       "dur": 200
+      },
+      {
+       "k": "path",
+       "s": 0,
+       "d": 700,
+       "dur": 900,
+       "pts": [
+        [
+         0,
+         50
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         -3.0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         1.0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 0,
+       "d": 700,
+       "dur": 900,
+       "by": 0
+      }
+     ]
+    },
+    {
+     "k": "shape",
+     "g": "rect",
+     "x": 40,
+     "y": 21,
+     "w": 56,
+     "h": 6,
+     "tx": {
+      "p": [
+       {
+        "al": "r",
+        "r": [
+         {
+          "t": "fears,",
+          "sz": 3.4
+         }
+        ]
+       }
+      ],
+      "a": "t",
+      "i": [
+       0.4,
+       0.2,
+       0.4,
+       0.2
+      ]
+     },
+     "an": [
+      {
+       "k": "in",
+       "fx": "fade",
+       "s": 0,
+       "d": 1050,
+       "dur": 200
+      },
+      {
+       "k": "path",
+       "s": 0,
+       "d": 1050,
+       "dur": 900,
+       "pts": [
+        [
+         70,
+         30
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         -4.2,
+         -1.7999999999999998
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1.4000000000000001,
+         0.6
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 0,
+       "d": 1050,
+       "dur": 900,
+       "by": -720
+      }
+     ]
+    },
+    {
+     "k": "shape",
+     "g": "rect",
+     "x": 40,
+     "y": 27,
+     "w": 56,
+     "h": 6,
+     "tx": {
+      "p": [
+       {
+        "al": "r",
+        "r": [
+         {
+          "t": "interests,",
+          "sz": 3.4
+         }
+        ]
+       }
+      ],
+      "a": "t",
+      "i": [
+       0.4,
+       0.2,
+       0.4,
+       0.2
+      ]
+     },
+     "an": [
+      {
+       "k": "in",
+       "fx": "fade",
+       "s": 0,
+       "d": 1400,
+       "dur": 200
+      },
+      {
+       "k": "path",
+       "s": 0,
+       "d": 1400,
+       "dur": 900,
+       "pts": [
+        [
+         -60,
+         -40
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         3.5999999999999996,
+         2.4
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         -1.2,
+         -0.8
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 0,
+       "d": 1400,
+       "dur": 900,
+       "by": 0
+      }
+     ]
+    },
+    {
+     "k": "shape",
+     "g": "rect",
+     "x": 40,
+     "y": 33,
+     "w": 56,
+     "h": 6,
+     "tx": {
+      "p": [
+       {
+        "al": "r",
+        "r": [
+         {
+          "t": "and sexual preferences\"",
+          "sz": 3.4
+         }
+        ]
+       }
+      ],
+      "a": "t",
+      "i": [
+       0.4,
+       0.2,
+       0.4,
+       0.2
+      ]
+     },
+     "an": [
+      {
+       "k": "in",
+       "fx": "fade",
+       "s": 0,
+       "d": 1750,
+       "dur": 200
+      },
+      {
+       "k": "path",
+       "s": 0,
+       "d": 1750,
+       "dur": 900,
+       "pts": [
+        [
+         0,
+         -60
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         3.5999999999999996
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         -1.2
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 0,
+       "d": 1750,
+       "dur": 900,
+       "by": 1080
+      }
+     ]
+    },
+    {
+     "k": "pic",
+     "src": "img/eyes-screwdriver.jpg",
+     "alt": "A drawn pair of eyes on a workshop floor, with yellow dashed lines of sight leading to a red screwdriver on a workbench",
+     "x": 4,
+     "y": 8,
+     "w": 32,
+     "h": 12.4,
+     "shadow": true,
+     "an": [
+      {
+       "k": "path",
+       "s": 0,
+       "d": 2200,
+       "dur": 1200,
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         2
+        ],
+        [
+         -10,
+         -2
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "k": "shape",
+     "g": "rect",
+     "x": 4,
+     "y": 25,
+     "w": 34,
+     "h": 14,
+     "tx": {
+      "p": [
+       {
+        "al": "c",
+        "r": [
+         {
+          "t": "Thank you!",
+          "sz": 5.5,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "a": "m",
+      "i": [
+       0.4,
+       0.2,
+       0.4,
+       0.2
+      ]
+     },
+     "s": 1,
+     "an": [
+      {
+       "k": "in",
+       "fx": "fade",
+       "s": 1,
+       "d": 0,
+       "dur": 200
+      },
+      {
+       "k": "path",
+       "s": 1,
+       "d": 0,
+       "dur": 1200,
+       "pts": [
+        [
+         0,
+         50
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         -3.0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0.0,
+         1.0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 1,
+       "d": 0,
+       "dur": 1200,
+       "by": 1080
+      }
+     ]
+    },
+    {
+     "k": "shape",
+     "g": "rect",
+     "x": 40,
+     "y": 40,
+     "w": 56,
+     "h": 4,
+     "tx": {
+      "p": [
+       {
+        "al": "r",
+        "r": [
+         {
+          "t": "Grau, Mayer, Strecker, Garcia, Bektaş, CHI EA '24",
+          "sz": 1.6
+         }
+        ]
+       }
+      ],
+      "a": "t",
+      "i": [
+       0.4,
+       0.2,
+       0.4,
+       0.2
+      ]
+     },
+     "s": 2,
+     "an": [
+      {
+       "k": "in",
+       "fx": "fade",
+       "s": 2,
+       "d": 0,
+       "dur": 600
+      },
+      {
+       "k": "rot",
+       "s": 2,
+       "d": 0,
+       "dur": 2000,
+       "by": 1440
+      }
+     ]
+    },
+    {
+     "k": "pic",
+     "src": "img/screwdriver.png",
+     "alt": "A red screwdriver",
+     "x": 0,
+     "y": 47,
+     "w": 12,
+     "h": 4.4,
+     "shadow": false,
+     "s": 1,
+     "an": [
+      {
+       "k": "path",
+       "s": 1,
+       "d": 0,
+       "dur": 2400,
+       "pts": [
+        [
+         -30,
+         0
+        ],
+        [
+         20,
+         -6
+        ],
+        [
+         45,
+         4
+        ],
+        [
+         70,
+         -8
+        ],
+        [
+         96,
+         0
+        ],
+        [
+         -30,
+         0
+        ]
+       ]
+      },
+      {
+       "k": "rot",
+       "s": 1,
+       "d": 0,
+       "dur": 2400,
+       "by": 720
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
